@@ -7,7 +7,7 @@
   "email": "junjin@yzu.edu.cn",
   "official_homepage": "https://teacher.yzu.edu.cn/JJ1234567/zh_CN/index/496567/list/index.htm",
   "github": "https://github.com/junjin17116",
-  "updated": "2026-11-03",
+  "updated": "2026-11-16",
   "portrait": "assets/photo.png",
   "interests": [
     {
@@ -398,6 +398,22 @@
         "pages": 366,
         "isbn": "978-0-443-44433-3"
       }
+    }
+  ],
+  "editorial_service": [
+    {
+      "role": "Associate Editor",
+      "journal": "Statistical Papers",
+      "url": "https://link.springer.com/journal/362",
+      "start": "2026-11",
+      "start_label": "November 2026"
+    },
+    {
+      "role": "Associate Editor",
+      "journal": "Journal of Statistical Computation and Simulation",
+      "url": "https://www.tandfonline.com/journals/gscs20",
+      "start": "2026-11",
+      "start_label": "November 2026"
     }
   ]
 }
