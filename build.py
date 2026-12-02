@@ -7,12 +7,13 @@ D=json.loads((ROOT/'site-data.json').read_text(encoding='utf-8'))
 def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching')]
-def page(file,title,body):
+def page(file,title,body,sidebar=''):
     holiday_css='<link rel="stylesheet" href="assets/celebrations.css">' if file=='index.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{t}</a>' for f,t in NAV)
+    layout_class='layout home-layout' if sidebar else 'layout'
     out=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jun Jin (金君), School of Mathematical Sciences, Yangzhou University. Statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis."><meta name="theme-color" content="#527bbd"><title>{e(title)} | Jun Jin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">{holiday_css}<script defer src="assets/site-enhancements.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(D['updated'])}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
+<body><a class="skip" href="#main">Skip to content</a><div class="{layout_class}"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(D['updated'])}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main>{sidebar}</div></body></html>
 '''
     (ROOT/file).write_text(out,encoding='utf-8')
 def pubs(items, prefix=''):
@@ -32,14 +33,14 @@ def review_entries(items, prefix=''):
 interest='<ul class="interest-list">'+''.join(f'<li>{e(x["en"])} <span lang="zh-CN">· {e(x["cn"])}</span></li>' for x in D['interests'])+'</ul>'
 home=f'''<section class="intro" aria-label="Profile"><img class="portrait" src="{e(D['portrait'])}" alt="Portrait of Jun Jin" width="350" height="421"><div><p>My name is Jun Jin (金君). I am a lecturer and master's supervisor at the School of Mathematical Sciences, Yangzhou University.</p><p lang="zh-CN">扬州大学数学科学学院 · 讲师 · 硕士生导师</p><p>E-mail: {link('mailto:'+D['email'],D['email'])}<br>{link(D['official_homepage'],'Yangzhou University faculty profile')}<br>{link(D['github'],'GitHub')}</p><p>Office: {e(D['office'])}</p><h2>Research interests</h2><p>My research interests include:</p>{interest}<div class="invite"><p>I welcome inquiries about graduate study and research collaboration in statistics and machine learning.</p><p lang="zh-CN">欢迎对统计学与机器学习感兴趣的同学交流，也欢迎开展科研合作。</p></div></div></section>'''
 # Countdown numbers are live text over two original festive illustrations.
-home+='<section class="new-year-section" id="new-year-countdowns" aria-labelledby="new-year-heading"><h2 id="new-year-heading">New Year countdowns · 新年倒计时</h2><p class="holiday-zone">北京时间 · Asia/Shanghai (UTC+8)</p><div class="countdown-grid">'
+countdowns='<aside class="new-year-section countdown-sidebar" id="new-year-countdowns" aria-labelledby="new-year-heading"><h2 id="new-year-heading">New Year countdowns · 新年倒计时</h2><p class="holiday-zone">北京时间 · Asia/Shanghai (UTC+8)</p><div class="countdown-grid">'
 for kind,title,english,date,message in [
     ('solar','元旦倒计时',"NEW YEAR’S DAY",'2027-01-01','奔赴新岁，满怀期许'),
     ('lunar','春节倒计时','LUNAR NEW YEAR','2027-02-06','岁岁常欢愉，年年皆胜意')
 ]:
     units=''.join(f'<div class="countdown-unit"><span data-value>--</span><small>{label}</small></div>' for label in ['天','时','分','秒'])
-    home+=f'<article class="countdown-card {kind}" data-countdown="{kind}" aria-label="{title}"><span class="holiday-kicker"><span data-year>2027</span> · {english}</span><h3>{title}</h3><time class="holiday-date" datetime="{date}T00:00:00+08:00">{date.replace("-",".")} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离新年剩余的天、小时、分钟、秒">{units}</div><p data-message>{message}</p></article>'
-home+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看每秒更新的倒计时。</p></noscript></section>'
+    countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" aria-label="{title}"><span class="holiday-kicker"><span data-year>2027</span> · {english}</span><h3>{title}</h3><time class="holiday-date" datetime="{date}T00:00:00+08:00">{date.replace("-",".")} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离新年剩余的天、小时、分钟、秒">{units}</div><p data-message>{message}</p></article>'
+countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看每秒更新的倒计时。</p></noscript></aside>'
 for key,label in [('education','Education'),('experience','Experience')]:
     home+=f'<h2>{label}</h2>'+''.join(f'<p><strong>{e(x["institution"])}</strong><br>{e(x["detail"])}</p>' for x in D[key])
 home+='<h2>Research overview</h2><p>My research spans statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis.</p><h2 id="academic-service">Academic service</h2>'
@@ -50,7 +51,7 @@ if D.get('editorial_service'):
     )+'</ul>'
 home+='<h3>Peer review</h3><p>Reviewer for '+', '.join(e(x) for x in D['service'])+', among other journals.</p>'
 if D['news']: home+='<h2>News</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in D['news'])+'</ul>'
-page('index.html',D['name']+' ['+D['name_cn']+']',home)
+page('index.html',D['name']+' ['+D['name_cn']+']',home,countdowns)
 papers='<p class="quiet">* Corresponding author · # Student author</p>'
 for year in sorted({p['year'] for p in D['publications'] if not 2017 <= p['year'] <= 2020} | {r['year'] for r in D.get('book_reviews',[])},reverse=True):
     papers+=f'<h2>{year}</h2>'+pubs([p for p in D['publications'] if p['year']==year])+review_entries([r for r in D.get('book_reviews',[]) if r['year']==year])

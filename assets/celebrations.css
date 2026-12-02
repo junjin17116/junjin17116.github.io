@@ -2,7 +2,7 @@
 .new-year-section{margin:28px 0 30px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
 .new-year-section>h2{margin-bottom:6px;font-family:Georgia,"Noto Serif SC",serif}
 .holiday-zone{color:#666;font-size:13px;margin-bottom:14px}
-.countdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.countdown-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .countdown-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #e4b76b;border-radius:12px;min-height:286px;padding:26px 25px 22px;background:#6d0b15;color:#fff6dd;box-shadow:0 5px 18px #65101912}
 .countdown-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#36000c49,#39000e33,#36000c49),url("new-year-fireworks.webp") center/cover no-repeat}
 .countdown-card.lunar::before{background-image:linear-gradient(90deg,#50000152,#50000140,#50000152),url("lunar-new-year-lanterns.webp")}
@@ -20,3 +20,20 @@
 @media(max-width:920px){.countdown-grid{grid-template-columns:1fr}.countdown-card{min-height:270px;background-position:center}}
 @media(max-width:420px){.countdown-card{padding:22px 17px 19px}.countdown-card h3{font-size:23px}.countdown-digits{gap:6px}.holiday-date{font-size:13px}.countdown-unit [data-value]{font-size:28px}}
 @media print{.new-year-section,.visitor-count{display:none}}
+
+/* Use the wide screen's empty right margin for a vertical countdown rail. */
+.layout.home-layout{max-width:1740px;grid-template-columns:160px minmax(0,1fr) 400px}
+.home-layout>.content{grid-column:2;grid-row:1}
+.home-layout>.countdown-sidebar{grid-column:3;grid-row:1;align-self:start;min-width:0;margin:12px 0 24px;padding:0 16px 0 10px}
+.countdown-sidebar>h2{font-size:18px;line-height:1.4;margin:0 0 6px}
+.countdown-sidebar .countdown-card{padding:22px 18px 20px;min-height:270px}
+.countdown-sidebar .countdown-unit [data-value]{font-size:30px}
+@media(max-width:1479px){
+  .layout.home-layout{max-width:1280px;grid-template-columns:160px minmax(0,1fr)}
+  .home-layout>.countdown-sidebar{grid-column:2;grid-row:2;margin:16px 17px 28px;padding:0;width:min(480px,calc(100% - 34px))}
+}
+@media(max-width:640px){
+  .layout.home-layout{display:block}
+  .home-layout>.countdown-sidebar{margin:12px 16px 28px;width:auto;padding:0}
+}
+@media print{.layout.home-layout{display:block}}
