@@ -38,16 +38,22 @@
 }
 @media print{.layout.home-layout{display:block}}
 
-/* On wide screens, the two cards and their gap match the actual portrait height. */
+/* Compact cards: half the former card height, with live text kept readable. */
+.countdown-sidebar .countdown-card{
+  min-height:0;height:135px;padding:6px 12px;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:18px 14px minmax(0,1fr) 14px;gap:2px 8px
+}
+.countdown-sidebar .holiday-kicker{grid-column:2;grid-row:1;font-size:9px;line-height:18px;letter-spacing:.08em;margin:0;white-space:nowrap}
+.countdown-sidebar .countdown-card h3{grid-column:1;grid-row:1;font-size:17px;line-height:18px;margin:0}
+.countdown-sidebar .holiday-date{grid-column:1/-1;grid-row:2;font-size:11px;line-height:14px;margin:0}
+.countdown-sidebar .countdown-digits{grid-column:1/-1;grid-row:3;gap:6px;align-self:center}
+.countdown-sidebar .countdown-unit{padding:2px;display:flex;align-items:baseline;justify-content:center;gap:3px}
+.countdown-sidebar .countdown-unit [data-value]{font-size:22px;line-height:1.1}
+.countdown-sidebar .countdown-unit small{font-size:10px;margin:0}
+.countdown-sidebar [data-message]{grid-column:1/-1;grid-row:4;font-size:11px;line-height:14px;letter-spacing:.03em;min-height:0;margin:0}
 @media(min-width:1480px){
   .home-layout>.countdown-sidebar{margin-top:var(--countdown-rail-top,12px)}
-  .countdown-sidebar .countdown-grid{height:var(--portrait-height,421px);grid-template-rows:repeat(2,minmax(0,1fr))}
-  .countdown-sidebar .countdown-card{min-height:0;height:100%;padding:12px 16px;display:flex;flex-direction:column}
-  .countdown-sidebar .holiday-kicker{font-size:12px;line-height:1.4;margin-bottom:2px}
-  .countdown-sidebar .countdown-card h3{font-size:22px;line-height:1.2;margin-bottom:4px}
-  .countdown-sidebar .holiday-date{font-size:13px;line-height:1.4;margin-bottom:8px}
-  .countdown-sidebar .countdown-unit{padding:6px 2px}
-  .countdown-sidebar .countdown-unit [data-value]{font-size:26px}
-  .countdown-sidebar .countdown-unit small{font-size:12px;margin-top:3px}
-  .countdown-sidebar [data-message]{font-size:12px;line-height:1.4;letter-spacing:.03em;min-height:0;margin:auto 0 0}
+  .countdown-sidebar .countdown-grid{height:calc((var(--portrait-height,421px) - 16px)/2 + 16px);grid-template-rows:repeat(2,minmax(0,1fr))}
+  .countdown-sidebar .countdown-card{height:100%}
 }
