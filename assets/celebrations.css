@@ -22,7 +22,8 @@
 @media print{.new-year-section,.visitor-count{display:none}}
 
 /* Use the wide screen's empty right margin for a vertical countdown rail. */
-.layout.home-layout{max-width:1740px;grid-template-columns:160px minmax(0,1fr) 400px}
+.layout.home-layout{--portrait-width:350px;max-width:1716px;grid-template-columns:160px minmax(0,1fr) calc(var(--portrait-width) + 26px)}
+.home-layout .portrait{width:var(--portrait-width)}
 .home-layout>.content{grid-column:2;grid-row:1}
 .home-layout>.countdown-sidebar{grid-column:3;grid-row:1;align-self:start;min-width:0;margin:12px 0 24px;padding:0 16px 0 10px}
 .countdown-sidebar>h2{font-size:18px;line-height:1.4;margin:0 0 6px}
@@ -30,10 +31,27 @@
 .countdown-sidebar .countdown-unit [data-value]{font-size:30px}
 @media(max-width:1479px){
   .layout.home-layout{max-width:1280px;grid-template-columns:160px minmax(0,1fr)}
-  .home-layout>.countdown-sidebar{grid-column:2;grid-row:2;margin:16px 17px 28px;padding:0;width:min(480px,calc(100% - 34px))}
+  .home-layout>.countdown-sidebar{grid-column:2;grid-row:2;margin:16px 17px 28px;padding:0;width:min(var(--portrait-width),calc(100% - 34px))}
+}
+@media(max-width:900px){
+  .layout.home-layout{--portrait-width:260px}
+  .countdown-sidebar .countdown-card{padding:18px 12px;min-height:245px}
+  .countdown-sidebar .holiday-date{white-space:normal;font-size:13px}
+  .countdown-sidebar .countdown-digits{gap:5px}
+  .countdown-sidebar .countdown-unit [data-value]{font-size:24px}
 }
 @media(max-width:640px){
-  .layout.home-layout{display:block}
-  .home-layout>.countdown-sidebar{margin:12px 16px 28px;width:auto;padding:0}
+  .layout.home-layout{--portrait-width:210px;display:block}
+  .home-layout>.countdown-sidebar{margin:12px 16px 28px;width:min(var(--portrait-width),calc(100% - 32px));padding:0}
+}
+@media(max-width:640px){
+  .countdown-sidebar>h2{font-size:16px}
+  .countdown-sidebar .countdown-card{padding:16px 10px;min-height:225px}
+  .countdown-sidebar .countdown-card h3{font-size:20px}
+  .countdown-sidebar .holiday-kicker{font-size:10px;letter-spacing:.06em}
+  .countdown-sidebar .holiday-date{font-size:12px;margin-bottom:14px}
+  .countdown-sidebar .countdown-digits{gap:4px}
+  .countdown-sidebar .countdown-unit [data-value]{font-size:20px}
+  .countdown-sidebar [data-message]{font-size:12px;letter-spacing:0}
 }
 @media print{.layout.home-layout{display:block}}

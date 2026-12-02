@@ -8,7 +8,7 @@ def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching')]
 def page(file,title,body,sidebar=''):
-    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261202-right-final">' if file=='index.html' else ''
+    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261202-portrait-width">' if file=='index.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{t}</a>' for f,t in NAV)
     layout_class='layout home-layout' if sidebar else 'layout'
     out=f'''<!doctype html>
