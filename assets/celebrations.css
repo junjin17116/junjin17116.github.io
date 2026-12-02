@@ -1,0 +1,22 @@
+/* Festive cards are scoped so the academic layout remains unchanged. */
+.new-year-section{margin:28px 0 30px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.new-year-section>h2{margin-bottom:6px;font-family:Georgia,"Noto Serif SC",serif}
+.holiday-zone{color:#666;font-size:13px;margin-bottom:14px}
+.countdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.countdown-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #e4b76b;border-radius:12px;min-height:286px;padding:26px 25px 22px;background:#6d0b15;color:#fff6dd;box-shadow:0 5px 18px #65101912}
+.countdown-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#36000c49,#39000e33,#36000c49),url("new-year-fireworks.webp") center/cover no-repeat}
+.countdown-card.lunar::before{background-image:linear-gradient(90deg,#50000152,#50000140,#50000152),url("lunar-new-year-lanterns.webp")}
+.holiday-kicker{display:block;font-size:12px;font-weight:650;letter-spacing:.17em;color:#ffe0a0;margin-bottom:4px}
+.countdown-card h3{color:#fff9e9;border:0;margin:0 0 8px;font-size:25px;line-height:1.3;text-shadow:0 1px 8px #40000070}
+.holiday-date{display:block;font-size:14px;color:#ffedcc;margin-bottom:22px;white-space:nowrap}
+.countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;text-align:center}
+.countdown-unit{padding:10px 2px 8px;background:#43000b85;border:1px solid #f7d29365;border-radius:7px;backdrop-filter:blur(3px)}
+.countdown-unit [data-value]{display:block;font-family:ui-monospace,Consolas,monospace;font-size:clamp(25px,3vw,36px);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#ffe8b4}
+.countdown-unit small{display:block;font-size:13px;color:#fff3d5;margin-top:5px}
+.countdown-card [data-message]{margin:17px 0 0;text-align:center;color:#ffedc8;font-size:14px;letter-spacing:.08em;min-height:20px}
+.countdown-noscript{font-size:14px;color:#666;margin-top:10px}
+.visitor-count{font-size:13px;color:#687486;margin-top:9px;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;min-height:20px}
+.visitor-count strong{font-variant-numeric:tabular-nums;color:#224b8d}
+@media(max-width:920px){.countdown-grid{grid-template-columns:1fr}.countdown-card{min-height:270px;background-position:center}}
+@media(max-width:420px){.countdown-card{padding:22px 17px 19px}.countdown-card h3{font-size:23px}.countdown-digits{gap:6px}.holiday-date{font-size:13px}.countdown-unit [data-value]{font-size:28px}}
+@media print{.new-year-section,.visitor-count{display:none}}
