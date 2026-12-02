@@ -73,7 +73,7 @@
       });
       put(card.querySelector('[data-message]'), next.celebrating
         ? (kind === 'solar' ? '元旦快乐，万事顺意！' : '新春快乐，阖家幸福！')
-        : (kind === 'solar' ? '奔赴新岁，满怀期许' : '岁岁常欢愉，年年皆胜意'));
+        : (kind === 'solar' ? '弦歌不辍，学海长春' : '岁序呈祥，诸事顺遂'));
     }
   }
   let clock;
