@@ -1,70 +1,32 @@
-/* Festive cards are scoped so the academic layout remains unchanged. */
-.new-year-section{margin:28px 0 30px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-.new-year-section>h2{margin-bottom:6px;font-family:Georgia,"Noto Serif SC",serif}
+/* Both sections use the same compact two-column grid on the Time & Markets page. */
+.time-markets{width:100%;max-width:480px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.new-year-section>h2{font-family:Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.4;margin:0 0 6px}
 .holiday-zone{color:#666;font-size:13px;margin-bottom:14px}
-.countdown-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.countdown-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #e4b76b;border-radius:12px;min-height:286px;padding:26px 25px 22px;background:#6d0b15;color:#fff6dd;box-shadow:0 5px 18px #65101912}
+.countdown-grid,.market-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.countdown-card{
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:135px;padding:4px 6px;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:2px;text-align:center;
+  border:1px solid #e4b76b;border-radius:12px;background:#6d0b15;color:#fff6dd;box-shadow:0 5px 18px #65101912
+}
+@media(min-width:1480px){.time-markets{max-width:374px}.countdown-card{min-height:103px}}
 .countdown-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#36000c49,#39000e33,#36000c49),url("new-year-fireworks.webp") center/cover no-repeat}
 .countdown-card.lunar::before{background-image:linear-gradient(90deg,#50000152,#50000140,#50000152),url("lunar-new-year-lanterns.webp")}
-.holiday-kicker{display:block;font-size:12px;font-weight:650;letter-spacing:.17em;color:#ffe0a0;margin-bottom:4px}
-.countdown-card h3{color:#fff9e9;border:0;margin:0 0 8px;font-size:25px;line-height:1.3;text-shadow:0 1px 8px #40000070}
-.holiday-date{display:block;font-size:14px;color:#ffedcc;margin-bottom:22px;white-space:nowrap}
-.countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;text-align:center}
-.countdown-unit{padding:10px 2px 8px;background:#43000b85;border:1px solid #f7d29365;border-radius:7px;backdrop-filter:blur(3px)}
-.countdown-unit [data-value]{display:block;font-family:ui-monospace,Consolas,monospace;font-size:clamp(25px,3vw,36px);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#ffe8b4}
-.countdown-unit small{display:block;font-size:13px;color:#fff3d5;margin-top:5px}
-.countdown-card [data-message]{margin:17px 0 0;text-align:center;color:#ffedc8;font-size:14px;letter-spacing:.08em;min-height:20px}
+.holiday-kicker{display:block;font-size:9px;line-height:11px;font-weight:650;letter-spacing:.035em;color:#ffe0a0}
+.countdown-card h3{color:#fff9e9;border:0;margin:0;font-size:16px;line-height:18px;text-shadow:0 1px 8px #40000070}
+.holiday-date{display:block;font-size:10px;line-height:12px;color:#ffedcc}
+.countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.countdown-unit{min-width:0;padding:1px 0;background:#43000b85;border:1px solid #f7d29365;border-radius:7px;backdrop-filter:blur(3px)}
+.countdown-unit [data-value]{display:block;font-family:ui-monospace,Consolas,monospace;font-size:15px;line-height:16px;font-weight:700;font-variant-numeric:tabular-nums;color:#ffe8b4}
+.countdown-unit small{display:block;font-size:10px;line-height:11px;color:#fff3d5}
+.countdown-card [data-message]{margin:0;color:#ffedc8;font-size:11px;line-height:13px}
 .countdown-noscript{font-size:14px;color:#666;margin-top:10px}
-.visitor-count{font-size:13px;color:#687486;margin-top:9px;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;min-height:20px}
-.visitor-count strong{font-variant-numeric:tabular-nums;color:#224b8d}
-@media(max-width:920px){.countdown-grid{grid-template-columns:1fr}.countdown-card{min-height:270px;background-position:center}}
-@media(max-width:420px){.countdown-card{padding:22px 17px 19px}.countdown-card h3{font-size:23px}.countdown-digits{gap:6px}.holiday-date{font-size:13px}.countdown-unit [data-value]{font-size:28px}}
-@media print{.new-year-section,.visitor-count{display:none}}
 
-/* Use the wide screen's empty right margin for a vertical countdown rail. */
-.layout.home-layout{max-width:1740px;grid-template-columns:160px minmax(0,1fr) 400px}
-.home-layout>.content{grid-column:2;grid-row:1}
-.home-layout>.countdown-sidebar{grid-column:3;grid-row:1;align-self:start;min-width:0;margin:12px 0 24px;padding:0 16px 0 10px}
-.countdown-sidebar>h2{font-size:18px;line-height:1.4;margin:0 0 6px}
-.countdown-sidebar .countdown-card{padding:22px 18px 20px;min-height:270px}
-.countdown-sidebar .countdown-unit [data-value]{font-size:30px}
-@media(max-width:1479px){
-  .layout.home-layout{max-width:1280px;grid-template-columns:160px minmax(0,1fr)}
-  .home-layout>.countdown-sidebar{grid-column:2;grid-row:2;margin:16px 17px 28px;padding:0;width:min(480px,calc(100% - 34px))}
-}
-@media(max-width:640px){
-  .layout.home-layout{display:block}
-  .home-layout>.countdown-sidebar{margin:12px 16px 28px;width:auto;padding:0}
-}
-@media print{.layout.home-layout{display:block}}
-
-/* Both festivities share the same two-column tracks as the index cards. */
-.countdown-sidebar .countdown-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.countdown-sidebar .countdown-card{
-  min-width:0;min-height:135px;padding:4px 6px;display:grid;text-align:center;
-  grid-template-columns:minmax(0,1fr);align-content:center;gap:2px
-}
-.countdown-sidebar .holiday-kicker{font-size:9px;line-height:11px;letter-spacing:.035em;margin:0}
-.countdown-sidebar .countdown-card h3{font-size:16px;line-height:18px;margin:0}
-.countdown-sidebar .holiday-date{font-size:10px;line-height:12px;margin:0;white-space:normal}
-.countdown-sidebar .countdown-digits{gap:3px}
-.countdown-sidebar .countdown-unit{min-width:0;padding:1px 0}
-.countdown-sidebar .countdown-unit [data-value]{font-size:15px;line-height:16px;letter-spacing:0}
-.countdown-sidebar .countdown-unit small{font-size:10px;line-height:11px;margin:0}
-.countdown-sidebar [data-message]{font-size:11px;line-height:13px;letter-spacing:0;min-height:0;margin:0}
-@media(min-width:1480px){
-  .home-layout>.countdown-sidebar{margin-top:var(--countdown-rail-top,12px)}
-  .countdown-sidebar .countdown-card{min-height:calc((var(--portrait-height,421px) - 16px)/4)}
-}
-
-/* Market quotes sit below the two countdown cards in the same right rail. */
 .market-section{margin-top:24px;min-width:0}
 .market-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .market-heading>h2{font-family:Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.4;margin:0;flex:1}
 .market-heading button{font:inherit;font-size:11px;color:#365f99;border:1px solid #ced9e9;background:#f6f9fe;border-radius:5px;padding:3px 9px;cursor:pointer}
 .market-heading button:disabled{opacity:.55;cursor:wait}
 .market-note{font-size:11px;line-height:1.6;margin:8px 0;color:#687486}
-.market-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .market-card{border:1px solid #dae1ec;border-radius:8px;padding:8px 10px;background:linear-gradient(135deg,#f8faff,#fff);min-width:0}
 .market-card-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 6px;font-size:13px;font-weight:600}
 .market-card-header [data-market-state]{font-size:10px;font-weight:400;color:#687486;text-align:right}

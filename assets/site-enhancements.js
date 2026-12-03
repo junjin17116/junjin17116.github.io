@@ -84,29 +84,6 @@
   }
   if (cards.length) { resume(); doc.addEventListener('visibilitychange', resume); }
 
-  // Match the complete stacked picture block, including its gap, to the portrait.
-  const portrait = doc.querySelector('.portrait');
-  const rail = doc.querySelector('.countdown-sidebar');
-  const layout = doc.querySelector('.home-layout');
-  if (portrait && rail && layout) {
-    function matchPortraitHeight() {
-      if (!root.matchMedia('(min-width:1480px)').matches) return;
-      const photo = portrait.getBoundingClientRect();
-      if (!photo.height) return;
-      layout.style.setProperty('--portrait-height', photo.height + 'px');
-      const headingHeight = rail.querySelector('.countdown-grid').getBoundingClientRect().top - rail.getBoundingClientRect().top;
-      const top = Math.max(0, photo.top - layout.getBoundingClientRect().top - headingHeight);
-      rail.style.setProperty('--countdown-rail-top', top + 'px');
-    }
-    matchPortraitHeight();
-    portrait.addEventListener('load', matchPortraitHeight);
-    root.addEventListener('resize', matchPortraitHeight);
-    if (root.ResizeObserver) {
-      const portraitObserver = new root.ResizeObserver(matchPortraitHeight);
-      portraitObserver.observe(portrait);
-    }
-  }
-
   // A shared server-side counter, never a per-browser localStorage count.
   const count = doc.getElementById('busuanzi_value_site_pv');
   const fallback = doc.getElementById('visitor-count-fallback');
