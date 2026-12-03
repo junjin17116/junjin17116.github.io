@@ -9,9 +9,9 @@ def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching'),('time-markets.html','Time & Markets')]
 def page(file,title,body):
-    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-festivals">' if file=='time-markets.html' else ''
+    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-days">' if file=='time-markets.html' else ''
     market_js='<script defer src="assets/market-widget.js?v=20261203-expanded"></script>' if file=='time-markets.html' else ''
-    calendar_js='<script defer src="assets/holiday-clock.js?v=20261203-festivals"></script>' if file=='time-markets.html' else ''
+    calendar_js='<script defer src="assets/holiday-clock.js?v=20261203-days"></script>' if file=='time-markets.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{e(t)}</a>' for f,t in NAV)
     # Preserve links to the original homepage widgets, including shared bookmarks.
     legacy_links = ("<script>if (['#new-year-countdowns','#new-year-heading','#market-heading',"
@@ -56,12 +56,11 @@ def snapshot_date(kind, fixed):
         dt=date.fromisoformat(f'{year}-{month_day}')
         if dt>=snapshot: return dt
     raise ValueError(f'Missing festival date for {kind}')
-countdowns='<section class="new-year-section" id="new-year-countdowns" aria-labelledby="new-year-heading"><h2 id="new-year-heading">Holiday countdowns · 重要节日倒计时</h2><p class="holiday-zone">按节日先后排列 · 倒计时至节日当天北京时间零点</p><div class="countdown-grid">'
-units=''.join(f'<div class="countdown-unit"><span data-value>--</span><small>{label}</small></div>' for label in ['天','时','分','秒'])
+countdowns='<section class="new-year-section" id="new-year-countdowns" aria-labelledby="new-year-heading"><h2 id="new-year-heading">Holiday countdowns · 重要节日倒计时</h2><p class="holiday-zone">按节日先后排列 · 剩余天数按北京时间每日零点更新</p><div class="countdown-grid">'
 for kind,name,english,fixed,message,greeting in sorted(festivals,key=lambda festival:snapshot_date(festival[0],festival[3])):
     dt=snapshot_date(kind,fixed); title=name+'倒计时'
-    countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" data-greeting="{e(greeting)}" aria-label="{title}"><span class="holiday-kicker"><span data-year>{dt.year}</span> · {e(english)}</span><h3>{title}</h3><time class="holiday-date" datetime="{dt}T00:00:00+08:00">{dt:%Y.%m.%d} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离{name}剩余的天、时、分、秒">{units}</div><p data-message>{e(message)}</p></article>'
-countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看每秒更新的倒计时。</p></noscript></section>'
+    countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" data-greeting="{e(greeting)}" aria-label="{title}"><span class="holiday-kicker"><span data-year>{dt.year}</span> · {e(english)}</span><h3>{title}</h3><time class="holiday-date" datetime="{dt}">{dt:%Y.%m.%d}</time><p class="countdown-days" data-days-display role="timer" lang="zh-CN">— 天</p><p data-message>{e(message)}</p></article>'
+countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看距离各节日还有多少天。</p></noscript></section>'
 countdowns+='<script type="application/json" id="festival-calendar">'+json.dumps(calendar,separators=(',',':'))+'</script>'
 markets='''<section class="market-section" id="market-indices" aria-labelledby="market-heading"><div class="market-heading"><h2 id="market-heading">Markets · 股市指数</h2><button type="button" id="market-refresh" aria-label="刷新指数行情">刷新</button></div><p class="market-note">每30秒自动刷新 · 行情可能延迟</p><div class="market-list">'''
 market_groups=[

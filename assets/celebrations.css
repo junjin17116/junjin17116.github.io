@@ -5,7 +5,7 @@
 .countdown-grid,.market-list{display:grid;grid-template-columns:repeat(auto-fit,min(var(--card-width),calc(100% - 9px)));gap:18px}
 .countdown-card{
   position:relative;isolation:isolate;min-width:0;min-height:135px;padding:7px 12px;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"title kicker" "digits digits" "date message";
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"title kicker" "days days" "date message";
   align-content:center;align-items:center;gap:5px 8px;
   --edge:#e4b76b;--accent:#ffe4af;
   border:1px solid var(--edge);border-radius:12px;background:#52131b;color:#fff9ed;box-shadow:0 3px 10px #65101912
@@ -26,13 +26,11 @@
 .holiday-kicker{grid-area:kicker;text-align:right;font-size:11px;line-height:1.2;font-weight:650;letter-spacing:.035em;color:var(--accent)}
 .countdown-card h3{grid-area:title;min-width:0;color:inherit;border:0;margin:0;font-size:20px;line-height:1.2}
 .holiday-date{grid-area:date;font-size:12px;line-height:1.25;color:#fff3dc}
-.countdown-digits{grid-area:digits;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.countdown-unit{min-width:0;min-height:31px;display:flex;align-items:baseline;justify-content:center;gap:3px;padding:2px;background:#150d1880;border:1px solid #fff0cf5e;border-radius:6px}
-.countdown-unit [data-value]{font-family:ui-monospace,Consolas,monospace;font-size:21px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
-.countdown-unit small{font-size:12px;line-height:1.2;color:#fff9e9}
+/* A single day count keeps the compact card and its date easy to scan. */
+.countdown-days{grid-area:days;min-height:31px;margin:0;display:grid;place-items:center;padding:2px 8px;border:1px solid #fff0cf5e;border-radius:6px;background:#150d1880;color:var(--accent);font-size:21px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 .countdown-card [data-message]{grid-area:message;margin:0;text-align:right;color:#fff3dc;font-size:12px;line-height:1.25}
 @media(max-width:375px){
-  .countdown-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "digits" "date" "message";gap:3px;padding-inline:8px;text-align:center}
+  .countdown-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "days" "date" "message";gap:3px;padding-inline:8px;text-align:center}
   .holiday-kicker,.countdown-card [data-message]{text-align:center}
 }
 .countdown-noscript{font-size:14px;color:#666;margin-top:10px}

@@ -26,7 +26,7 @@ Book reviews appear in the Papers year list. The former `book_reviews.html` URL 
 
 ## Holiday countdowns and views
 
-The Time & Markets page shows seven holidays in order of their next occurrence: New Year’s Day, Spring Festival, Qingming, Labour Day, Dragon Boat Festival, Mid-Autumn Festival and National Day. Timers reach zero at midnight in Beijing, display the holiday greeting that day, and roll over the following midnight. They count down to the festival date, not the first day of a holiday break.
+The Time & Markets page shows seven holidays in order of their next occurrence: New Year’s Day, Spring Festival, Qingming, Labour Day, Dragon Boat Festival, Mid-Autumn Festival and National Day. Each card shows only the remaining Beijing calendar days. It changes to “就是今天” and a greeting on the holiday and rolls over the following midnight. They count down to the festival date, not the first day of a holiday break.
 
 Spring Festival, Dragon Boat and Mid-Autumn follow the first day of lunar month 1, day 5 of lunar month 5, and day 15 of lunar month 8 (excluding leap months). These dates and Qingming come from the [Hong Kong Observatory Gregorian–Lunar Calendar Conversion Tables](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm), stored offline for 2026–2100 in `assets/festival-dates.json`. The build and browser use the same data. For years outside the table, the browser attempts lunar conversion if supported; unavailable dates are shown explicitly. To check the calendar and midnight rollovers, run `node --test tests/holiday-clock.test.cjs`.
 

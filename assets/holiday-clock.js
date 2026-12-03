@@ -38,42 +38,45 @@
     if (target !== null && now >= target+DAY) target = targetFor(kind, ++year, calendar);
     return target === null ? null : {year,target,today: now >= target && now < target+DAY};
   }
-  function remaining(target, now) {
-    const seconds = Math.max(0, Math.ceil((target-now)/1000));
-    return [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
-  }
-  if (typeof module !== 'undefined' && module.exports) module.exports = {nextHoliday,remaining};
+  const beijingDay = instant => Math.floor((instant + OFFSET) / DAY);
+  const daysRemaining = (target, now) => beijingDay(target) - beijingDay(now);
+  if (typeof module !== 'undefined' && module.exports) module.exports = {nextHoliday,daysRemaining};
   if (typeof document === 'undefined') return;
   const grid = document.querySelector('.countdown-grid');
   if (!grid) return;
   const calendar = JSON.parse(document.getElementById('festival-calendar').textContent);
   const cards = Array.from(grid.children, el => ({
     el, kind:el.dataset.countdown, year:el.querySelector('[data-year]'), date:el.querySelector('time'),
-    digits:el.querySelectorAll('[data-value]'), message:el.querySelector('[data-message]'),
+    days:el.querySelector('[data-days-display]'), message:el.querySelector('[data-message]'),
     blessing:el.querySelector('[data-message]').textContent
   }));
   function put(el, text) { if (el.textContent !== text) el.textContent = text; }
   let lastDay, clock;
   function tick() {
-    const now = Date.now(), day = Math.floor((now+OFFSET)/DAY);
+    clearTimeout(clock);
+    if (document.hidden) return;
+    const now = Date.now(), day = beijingDay(now);
     if (day !== lastDay) {
       lastDay = day;
       for (const c of cards) {
         c.next = nextHoliday(c.kind, now, calendar);
         if (!c.next) {
-          c.date.removeAttribute('datetime'); put(c.date,'节日日期待更新'); put(c.year,'');
-          put(c.message,c.blessing); c.digits.forEach(el => put(el,'--')); continue;
+          c.date.removeAttribute('datetime'); put(c.date,''); put(c.year,'');
+          put(c.message,c.blessing); put(c.days,'日期待更新'); continue;
         }
         const iso = new Date(c.next.target+OFFSET).toISOString().slice(0,10);
-        c.date.dateTime = iso+'T00:00:00+08:00';
-        put(c.date, iso.replaceAll('-','.')+' · 00:00 北京时间');
+        c.date.dateTime = iso;
+        put(c.date, iso.replaceAll('-','.'));
+        put(c.days,c.next.today ? '就是今天' : '还有 '+daysRemaining(c.next.target,now)+' 天');
         put(c.year,String(c.next.year)); put(c.message,c.next.today ? c.el.dataset.greeting : c.blessing);
       }
       const order = cards.slice().sort((a,b)=>(a.next?.target ?? Infinity)-(b.next?.target ?? Infinity));
       order.forEach((c,i)=>{ if (grid.children[i] !== c.el) grid.insertBefore(c.el,grid.children[i]); });
     }
-    for (const c of cards) if (c.next) remaining(c.next.target,now).forEach((v,i)=>put(c.digits[i],String(v).padStart(2,'0')));
+    const nextMidnight = (day + 1) * DAY - OFFSET;
+    clock = setTimeout(tick, Math.max(0, nextMidnight - Date.now()));
   }
-  function resume() { clearInterval(clock); tick(); if (!document.hidden) clock = setInterval(tick,1000); }
-  resume(); document.addEventListener('visibilitychange',resume);
+  tick();
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('pageshow',tick);
 })();
