@@ -38,24 +38,23 @@
 }
 @media print{.layout.home-layout{display:block}}
 
-/* Compact cards: half the former card height, with live text kept readable. */
+/* Both festivities share the same two-column tracks as the index cards. */
+.countdown-sidebar .countdown-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .countdown-sidebar .countdown-card{
-  min-height:0;height:135px;padding:6px 12px;display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  grid-template-rows:18px 14px minmax(0,1fr) 14px;gap:2px 8px
+  min-width:0;min-height:135px;padding:4px 6px;display:grid;text-align:center;
+  grid-template-columns:minmax(0,1fr);align-content:center;gap:2px
 }
-.countdown-sidebar .holiday-kicker{grid-column:2;grid-row:1;font-size:9px;line-height:18px;letter-spacing:.08em;margin:0;white-space:nowrap}
-.countdown-sidebar .countdown-card h3{grid-column:1;grid-row:1;font-size:17px;line-height:18px;margin:0}
-.countdown-sidebar .holiday-date{grid-column:1/-1;grid-row:2;font-size:11px;line-height:14px;margin:0}
-.countdown-sidebar .countdown-digits{grid-column:1/-1;grid-row:3;gap:6px;align-self:center}
-.countdown-sidebar .countdown-unit{padding:2px;display:flex;align-items:baseline;justify-content:center;gap:3px}
-.countdown-sidebar .countdown-unit [data-value]{font-size:22px;line-height:1.1}
-.countdown-sidebar .countdown-unit small{font-size:10px;margin:0}
-.countdown-sidebar [data-message]{grid-column:1/-1;grid-row:4;font-size:11px;line-height:14px;letter-spacing:.03em;min-height:0;margin:0}
+.countdown-sidebar .holiday-kicker{font-size:9px;line-height:11px;letter-spacing:.035em;margin:0}
+.countdown-sidebar .countdown-card h3{font-size:16px;line-height:18px;margin:0}
+.countdown-sidebar .holiday-date{font-size:10px;line-height:12px;margin:0;white-space:normal}
+.countdown-sidebar .countdown-digits{gap:3px}
+.countdown-sidebar .countdown-unit{min-width:0;padding:1px 0}
+.countdown-sidebar .countdown-unit [data-value]{font-size:15px;line-height:16px;letter-spacing:0}
+.countdown-sidebar .countdown-unit small{font-size:10px;line-height:11px;margin:0}
+.countdown-sidebar [data-message]{font-size:11px;line-height:13px;letter-spacing:0;min-height:0;margin:0}
 @media(min-width:1480px){
   .home-layout>.countdown-sidebar{margin-top:var(--countdown-rail-top,12px)}
-  .countdown-sidebar .countdown-grid{height:calc((var(--portrait-height,421px) - 16px)/2 + 16px);grid-template-rows:repeat(2,minmax(0,1fr))}
-  .countdown-sidebar .countdown-card{height:100%}
+  .countdown-sidebar .countdown-card{min-height:calc((var(--portrait-height,421px) - 16px)/4)}
 }
 
 /* Market quotes sit below the two countdown cards in the same right rail. */
