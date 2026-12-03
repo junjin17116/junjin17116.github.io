@@ -8,8 +8,8 @@ def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching')]
 def page(file,title,body,sidebar=''):
-    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-markets-native">' if file=='index.html' else ''
-    market_js='<script defer src="assets/market-widget.js?v=20261203-native"></script>' if file=='index.html' else ''
+    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-markets-expanded">' if file=='index.html' else ''
+    market_js='<script defer src="assets/market-widget.js?v=20261203-expanded"></script>' if file=='index.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{t}</a>' for f,t in NAV)
     layout_class='layout home-layout' if sidebar else 'layout'
     out=f'''<!doctype html>
@@ -43,12 +43,29 @@ for kind,title,english,date,message in [
     countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" aria-label="{title}"><span class="holiday-kicker"><span data-year>2027</span> · {english}</span><h3>{title}</h3><time class="holiday-date" datetime="{date}T00:00:00+08:00">{date.replace("-",".")} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离新年剩余的天、小时、分钟、秒">{units}</div><p data-message>{message}</p></article>'
 countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看每秒更新的倒计时。</p></noscript>'
 countdowns+='''<section class="market-section" aria-labelledby="market-heading"><div class="market-heading"><h2 id="market-heading">Markets · 股市指数</h2><button type="button" id="market-refresh" aria-label="刷新指数行情">刷新</button></div><p class="market-note">每30秒自动刷新 · 行情可能延迟</p><div class="market-list">'''
-for key,name,label,url,source in [
-    ('shanghai','上证指数','中国 · SSE Composite','https://gu.qq.com/sh000001','腾讯财经'),
-    ('sp500','标普500','美国 · S&P 500','https://gu.qq.com/us.INX','腾讯财经'),
-    ('kospi','KOSPI综合指数','韩国 · KOSPI','https://stock.naver.com/domestic/index/KOSPI','NAVER证券')
-]:
-    countdowns+=f'''<article class="market-card" data-market="{key}" aria-label="{name}行情"><div class="market-card-header"><a href="{url}" target="_blank" rel="noopener">{name}</a><span data-market-state>连接中</span></div><div class="market-label">{label}</div><div class="market-values"><strong data-market-price>—</strong><span data-market-change>—</span></div><p class="market-asof" data-market-asof>等待数据源报价时间</p><div class="market-source">来源：{source}</div></article>'''
+market_groups=[
+    ('cn','A股',[
+        ('shanghai','上证指数','SSE Composite','sh000001'),
+        ('shenzhen','深证成指','Shenzhen Component','sz399001'),
+        ('star','科创综指','STAR Composite · 000680','sh000680'),
+        ('chinext','创业板指','ChiNext · 399006','sz399006')
+    ]),
+    ('us','美股 · 三大指数与科技股代表',[
+        ('dow','道琼斯工业平均指数','Dow Jones Industrial Average','us.DJI'),
+        ('sp500','标普500','S&P 500','us.INX'),
+        ('nasdaq','纳斯达克综合指数','Nasdaq Composite','us.IXIC'),
+        ('nasdaq100','纳斯达克100','科技股代表 · Nasdaq-100','us.NDX')
+    ]),
+    ('kr','韩股',[
+        ('kospi','KOSPI综合指数','Korea Composite Stock Price Index','')
+    ])
+]
+for group_id,group_name,items in market_groups:
+    countdowns+=f'<h3 class="market-group-title" id="market-group-{group_id}">{group_name}</h3>'
+    for key,name,label,symbol in items:
+        url='https://gu.qq.com/'+symbol if symbol else 'https://stock.naver.com/domestic/index/KOSPI'
+        source='腾讯财经' if symbol else 'NAVER证券'
+        countdowns+=f'''<article class="market-card" data-market="{key}" data-market-symbol="{symbol}" aria-label="{name}行情"><div class="market-card-header"><a href="{url}" target="_blank" rel="noopener">{name}</a><span data-market-state>连接中</span></div><div class="market-label">{label}</div><div class="market-values"><strong data-market-price>—</strong><span data-market-change>—</span></div><p class="market-asof" data-market-asof>等待数据源报价时间</p><div class="market-source">来源：{source}</div></article>'''
 countdowns+='''</div><p class="market-note" id="market-status" role="status">正在连接行情…</p><p class="market-note">涨跌相对前收盘。休市时显示最近报价；时间以各卡片标注时区为准。</p><noscript><p class="market-note">启用 JavaScript 后可查看自动更新的行情，或点击指数名称查看。</p></noscript></section></aside>'''
 
 for key,label in [('education','Education'),('experience','Experience')]:

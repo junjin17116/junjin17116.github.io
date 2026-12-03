@@ -78,3 +78,5 @@
 .market-card[data-direction="flat"] .market-values [data-market-change]{color:#687486}
 .market-asof{font-size:10px;line-height:1.5;color:#687486;margin:0}
 .market-card[data-stale="true"] .market-card-header [data-market-state]{color:#9d6631}
+
+.market-group-title{font-size:12px;line-height:1.5;color:#527bbd;margin:8px 0 0;padding:0 0 4px;border-bottom:1px solid #dae1ec}

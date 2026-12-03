@@ -4,8 +4,10 @@
   const status = document.getElementById('market-status');
   const button = document.getElementById('market-refresh');
   if (!status || !button) return;
-  const cards = Object.fromEntries(['shanghai', 'sp500', 'kospi'].map(key =>
-    [key, document.querySelector('[data-market="' + key + '"]')]));
+  const cards = Object.fromEntries(Array.from(document.querySelectorAll('[data-market]')).map(card =>
+    [card.dataset.market, card]));
+  const tencentSymbols = Object.entries(cards).filter(([, card]) => card.dataset.marketSymbol)
+    .map(([key, card]) => [key, card.dataset.marketSymbol]);
   const number = new Intl.NumberFormat('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const beijing = new Intl.DateTimeFormat('zh-CN', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -35,13 +37,13 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
-      const response = await fetch('https://qt.gtimg.cn/q=sh000001,us.INX', {
+      const response = await fetch('https://qt.gtimg.cn/q=' + tencentSymbols.map(([, symbol]) => symbol).join(','), {
         cache: 'no-store', credentials: 'omit', signal: controller.signal
       });
       if (!response.ok) throw new Error('Quote service unavailable');
       const raw = new TextDecoder('gb18030').decode(await response.arrayBuffer());
       let succeeded = 0;
-      for (const [key, symbol] of [['shanghai', 'sh000001'], ['sp500', 'us.INX']]) {
+      for (const [key, symbol] of tencentSymbols) {
         try {
           const escaped = symbol.replace('.', '\\.');
           const match = raw.match(new RegExp('v_' + escaped + '="([^"\\r\\n]*)"'));
@@ -49,10 +51,10 @@
           const values = match[1].split('~');
           const stamp = values[30];
           let asof;
-          if (key === 'shanghai' && /^\d{14}$/.test(stamp)) {
+          if (!symbol.startsWith('us.') && /^\d{14}$/.test(stamp)) {
             asof = stamp.slice(0, 4) + '-' + stamp.slice(4, 6) + '-' + stamp.slice(6, 8) + ' '
               + stamp.slice(8, 10) + ':' + stamp.slice(10, 12) + ':' + stamp.slice(12, 14) + ' 北京时间';
-          } else if (key === 'sp500' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(stamp)) {
+          } else if (symbol.startsWith('us.') && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(stamp)) {
             asof = stamp + ' 美国东部时间（ET）';
           } else { throw new Error('Missing quote timestamp'); }
           if ([3, 31, 32].some(i => !/^-?\d+(\.\d+)?$/.test(values[i] || ''))) throw new Error('Invalid fields');
@@ -61,7 +63,7 @@
         } catch (_) { fail(key); }
       }
       return succeeded;
-    } catch (_) { fail('shanghai'); fail('sp500'); return 0; }
+    } catch (_) { tencentSymbols.forEach(([key]) => fail(key)); return 0; }
     finally { clearTimeout(timeout); }
   }
   function kospi() {
@@ -106,7 +108,7 @@
     const results = await Promise.all([tencent(), kospi()]);
     const count = results.reduce((a, b) => a + b, 0);
     status.textContent = count ? '最近读取：' + beijing.format(new Date()) + ' 北京时间'
-      + (count < 3 ? ' · 部分行情暂不可用' : '') : '行情暂不可用；可点击指数名称查看。';
+      + (count < Object.keys(cards).length ? ' · 部分行情暂不可用' : '') : '行情暂不可用；可点击指数名称查看。';
     busy = false;
     button.disabled = false;
   }
