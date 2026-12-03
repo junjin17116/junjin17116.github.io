@@ -8,7 +8,7 @@ def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching'),('time-markets.html','Time & Markets')]
 def page(file,title,body):
-    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-time-markets">' if file=='time-markets.html' else ''
+    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-double-cards">' if file=='time-markets.html' else ''
     market_js='<script defer src="assets/market-widget.js?v=20261203-expanded"></script>' if file=='time-markets.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{e(t)}</a>' for f,t in NAV)
     # Preserve links to the original homepage widgets, including shared bookmarks.
