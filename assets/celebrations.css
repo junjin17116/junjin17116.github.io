@@ -60,10 +60,21 @@
 
 /* Market quotes sit below the two countdown cards in the same right rail. */
 .market-section{margin-top:24px;min-width:0}
-.market-section>h2{font-family:Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.4;margin:0 0 8px}
-.market-note,.market-status,.market-links{font-size:11px;line-height:1.6;margin:8px 0;color:#687486}
-.market-widget{width:100%;min-width:0;min-height:264px}
-.market-widget iframe{display:block;width:100%;max-width:100%;border:0}
-.market-widget .tradingview-widget-copyright{font-size:11px;line-height:20px;text-align:right;color:#687486}
-.market-links a{white-space:nowrap}
-.market-status[hidden]{display:none}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.market-heading>h2{font-family:Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.4;margin:0;flex:1}
+.market-heading button{font:inherit;font-size:11px;color:#365f99;border:1px solid #ced9e9;background:#f6f9fe;border-radius:5px;padding:3px 9px;cursor:pointer}
+.market-heading button:disabled{opacity:.55;cursor:wait}
+.market-note{font-size:11px;line-height:1.6;margin:8px 0;color:#687486}
+.market-list{display:grid;gap:9px}
+.market-card{border:1px solid #dae1ec;border-radius:8px;padding:10px 12px;background:linear-gradient(135deg,#f8faff,#fff);min-width:0}
+.market-card-header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.market-card-header [data-market-state]{font-size:10px;font-weight:400;color:#687486;text-align:right}
+.market-label,.market-source{font-size:10px;line-height:1.5;color:#798496}
+.market-values{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:5px 0;font-variant-numeric:tabular-nums}
+.market-values strong{font-size:23px;line-height:1.25;color:#263750}
+.market-values [data-market-change]{font-size:13px;font-weight:600;white-space:nowrap}
+.market-card[data-direction="up"] .market-values [data-market-change]{color:#b52b36}
+.market-card[data-direction="down"] .market-values [data-market-change]{color:#16734d}
+.market-card[data-direction="flat"] .market-values [data-market-change]{color:#687486}
+.market-asof{font-size:10px;line-height:1.5;color:#687486;margin:0}
+.market-card[data-stale="true"] .market-card-header [data-market-state]{color:#9d6631}

@@ -8,8 +8,8 @@ def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching')]
 def page(file,title,body,sidebar=''):
-    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-markets">' if file=='index.html' else ''
-    market_js='<script defer src="assets/market-widget.js?v=20261203"></script>' if file=='index.html' else ''
+    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-markets-native">' if file=='index.html' else ''
+    market_js='<script defer src="assets/market-widget.js?v=20261203-native"></script>' if file=='index.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{t}</a>' for f,t in NAV)
     layout_class='layout home-layout' if sidebar else 'layout'
     out=f'''<!doctype html>
@@ -42,7 +42,14 @@ for kind,title,english,date,message in [
     units=''.join(f'<div class="countdown-unit"><span data-value>--</span><small>{label}</small></div>' for label in ['天','时','分','秒'])
     countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" aria-label="{title}"><span class="holiday-kicker"><span data-year>2027</span> · {english}</span><h3>{title}</h3><time class="holiday-date" datetime="{date}T00:00:00+08:00">{date.replace("-",".")} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离新年剩余的天、小时、分钟、秒">{units}</div><p data-message>{message}</p></article>'
 countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看每秒更新的倒计时。</p></noscript>'
-countdowns+='''<section class="market-section" aria-labelledby="market-heading"><h2 id="market-heading">Markets · 股市指数</h2><p class="market-note">上证指数 · 美国标普500 · 韩国KOSPI</p><div class="tradingview-widget-container market-widget" id="market-quotes"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/indices/" rel="noopener nofollow" target="_blank"><span class="blue-text">Market quotes</span></a><span class="trademark"> by TradingView</span></div></div><p class="market-status" id="market-status" role="status">正在连接行情…</p><p class="market-note">行情自动更新，可能为延迟或日终数据，并非逐笔实时行情；休市时显示最近可用报价。</p><p class="market-links"><a href="https://www.tradingview.com/symbols/SSE-000001/" target="_blank" rel="noopener">上证指数</a> · <a href="https://www.tradingview.com/symbols/SP-SPX/" target="_blank" rel="noopener">标普500</a> · <a href="https://www.tradingview.com/symbols/TVC-KOSPI/" target="_blank" rel="noopener">KOSPI</a></p><noscript><p class="market-note">启用 JavaScript 后可查看自动更新的行情，或点击上述链接查看指数。</p></noscript></section></aside>'''
+countdowns+='''<section class="market-section" aria-labelledby="market-heading"><div class="market-heading"><h2 id="market-heading">Markets · 股市指数</h2><button type="button" id="market-refresh" aria-label="刷新指数行情">刷新</button></div><p class="market-note">每30秒自动刷新 · 行情可能延迟</p><div class="market-list">'''
+for key,name,label,url,source in [
+    ('shanghai','上证指数','中国 · SSE Composite','https://gu.qq.com/sh000001','腾讯财经'),
+    ('sp500','标普500','美国 · S&P 500','https://gu.qq.com/us.INX','腾讯财经'),
+    ('kospi','KOSPI综合指数','韩国 · KOSPI','https://stock.naver.com/domestic/index/KOSPI','NAVER证券')
+]:
+    countdowns+=f'''<article class="market-card" data-market="{key}" aria-label="{name}行情"><div class="market-card-header"><a href="{url}" target="_blank" rel="noopener">{name}</a><span data-market-state>连接中</span></div><div class="market-label">{label}</div><div class="market-values"><strong data-market-price>—</strong><span data-market-change>—</span></div><p class="market-asof" data-market-asof>等待数据源报价时间</p><div class="market-source">来源：{source}</div></article>'''
+countdowns+='''</div><p class="market-note" id="market-status" role="status">正在连接行情…</p><p class="market-note">涨跌相对前收盘。休市时显示最近报价；时间以各卡片标注时区为准。</p><noscript><p class="market-note">启用 JavaScript 后可查看自动更新的行情，或点击指数名称查看。</p></noscript></section></aside>'''
 
 for key,label in [('education','Education'),('experience','Experience')]:
     home+=f'<h2>{label}</h2>'+''.join(f'<p><strong>{e(x["institution"])}</strong><br>{e(x["detail"])}</p>' for x in D[key])
