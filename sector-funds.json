@@ -1,0 +1,194 @@
+[
+  {
+    "key": "compute",
+    "name": "AI 算力",
+    "symbol": "sz158056",
+    "label": "算力基础设施",
+    "instrument": "嘉实创业板算力基础设施 ETF",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-09-24/1225578750.PDF"
+  },
+  {
+    "key": "optics",
+    "name": "光通信 / CPO",
+    "symbol": "usLYTE",
+    "label": "光子与光学",
+    "instrument": "Roundhill Photonics & Optics ETF",
+    "source": "https://www.roundhillinvestments.com/etf/lyte/"
+  },
+  {
+    "key": "semis",
+    "name": "半导体",
+    "symbol": "sh512480",
+    "label": "半导体产品与设备",
+    "instrument": "国联安中证全指半导体产品与设备 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=512480"
+  },
+  {
+    "key": "memory",
+    "name": "存储芯片",
+    "symbol": "usDRAM",
+    "label": "存储芯片",
+    "instrument": "Roundhill Memory ETF",
+    "source": "https://www.roundhillinvestments.com/etf/dram/"
+  },
+  {
+    "key": "datacenter",
+    "name": "数据中心",
+    "symbol": "usDTCR",
+    "label": "数据中心与数字基建",
+    "instrument": "Global X Data Center & Digital Infrastructure ETF",
+    "source": "https://www.globalxetfs.com/funds/dtcr/"
+  },
+  {
+    "key": "cloud",
+    "name": "云计算",
+    "symbol": "usCLOU",
+    "label": "云计算",
+    "instrument": "Global X Cloud Computing ETF",
+    "source": "https://www.globalxetfs.com/funds/clou/"
+  },
+  {
+    "key": "space",
+    "name": "商业航天",
+    "symbol": "usORBX",
+    "label": "太空科技",
+    "instrument": "Global X Space Tech ETF",
+    "source": "https://www.globalxetfs.com/funds/orbx/"
+  },
+  {
+    "key": "satellite",
+    "name": "卫星",
+    "symbol": "sh563230",
+    "label": "中证卫星产业",
+    "instrument": "富国中证卫星产业 ETF",
+    "source": "https://etf.sse.com.cn/fundtrends/c/c_20250916_10791618.shtml"
+  },
+  {
+    "key": "robotics",
+    "name": "机器人",
+    "symbol": "usBOTZ",
+    "label": "机器人与人工智能",
+    "instrument": "Global X Robotics & Artificial Intelligence ETF",
+    "source": "https://www.globalxetfs.com/funds/botz/"
+  },
+  {
+    "key": "driving",
+    "name": "自动驾驶",
+    "symbol": "usDRIV",
+    "label": "自动驾驶与电动车",
+    "instrument": "Global X Autonomous & Electric Vehicles ETF",
+    "source": "https://www.globalxetfs.com/funds/driv/"
+  },
+  {
+    "key": "nuclear",
+    "name": "核电",
+    "symbol": "usNLR",
+    "label": "铀与核能",
+    "instrument": "VanEck Uranium and Nuclear ETF",
+    "source": "https://www.vaneck.com/us/en/investments/uranium-nuclear-energy-etf-nlr/"
+  },
+  {
+    "key": "grid",
+    "name": "电网",
+    "symbol": "sz159326",
+    "label": "中证电网设备",
+    "instrument": "华夏中证电网设备主题 ETF",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-03-23/1225020389.PDF"
+  },
+  {
+    "key": "defense",
+    "name": "军工",
+    "symbol": "sh512660",
+    "label": "中证军工",
+    "instrument": "国泰中证军工 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=512660"
+  },
+  {
+    "key": "clean",
+    "name": "新能源",
+    "symbol": "sh516160",
+    "label": "中证新能源",
+    "instrument": "南方中证新能源 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=516160"
+  },
+  {
+    "key": "solar",
+    "name": "光伏",
+    "symbol": "sh515790",
+    "label": "中证光伏产业",
+    "instrument": "华泰柏瑞中证光伏产业 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=515790"
+  },
+  {
+    "key": "battery",
+    "name": "锂电池",
+    "symbol": "usLIT",
+    "label": "锂与电池技术",
+    "instrument": "Global X Lithium & Battery Tech ETF",
+    "source": "https://www.globalxetfs.com/funds/lit/"
+  },
+  {
+    "key": "oil",
+    "name": "石油",
+    "symbol": "usUSO",
+    "label": "原油期货基金",
+    "instrument": "United States Oil Fund",
+    "source": "https://www.uscfinvestments.com/uso"
+  },
+  {
+    "key": "gas",
+    "name": "天然气",
+    "symbol": "usUNG",
+    "label": "天然气期货基金",
+    "instrument": "United States Natural Gas Fund",
+    "source": "https://www.uscfinvestments.com/ung"
+  },
+  {
+    "key": "copper",
+    "name": "铜 / 有色",
+    "symbol": "usCOPX",
+    "label": "铜矿企业",
+    "instrument": "Global X Copper Miners ETF",
+    "source": "https://www.globalxetfs.com/funds/copx/"
+  },
+  {
+    "key": "gold",
+    "name": "黄金",
+    "symbol": "sh518880",
+    "label": "黄金 ETF",
+    "instrument": "华安易富黄金 ETF",
+    "source": "https://www.huaan.com.cn/funds/518880/index.shtml"
+  },
+  {
+    "key": "banks",
+    "name": "银行金融",
+    "symbol": "sh512800",
+    "label": "中证银行",
+    "instrument": "华宝中证银行 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=512800"
+  },
+  {
+    "key": "biomed",
+    "name": "生物医药",
+    "symbol": "sh512290",
+    "label": "中证生物医药",
+    "instrument": "国泰中证生物医药 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=512290"
+  },
+  {
+    "key": "consumer",
+    "name": "消费",
+    "symbol": "sz159928",
+    "label": "中证主要消费",
+    "instrument": "汇添富中证主要消费 ETF",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225033152.PDF"
+  },
+  {
+    "key": "rareearth",
+    "name": "稀土",
+    "symbol": "sh516780",
+    "label": "中证稀土产业",
+    "instrument": "华泰柏瑞中证稀土产业 ETF",
+    "source": "https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?fundid=516780"
+  }
+]

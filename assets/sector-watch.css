@@ -1,0 +1,200 @@
+/* Only this page needs room for a second panel. Keep the existing index grid's
+   width tied to its original pair of cards, including its wide-screen sizing. */
+.sector-page .layout {
+  max-width: 1800px;
+}
+.sector-page .time-markets {
+  max-width: none;
+  --pair-width: calc(var(--card-width) + var(--card-width) + 18px);
+}
+.sector-page .time-market-panels {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  max-width: var(--pair-width);
+}
+.sector-page .time-market-panels > section {
+  min-width: 0;
+}
+.sector-page .market-section {
+  max-width: var(--pair-width);
+}
+.sector-page .time-market-panels > .market-section {
+  margin-top: 0;
+}
+
+/* At tablet-desktop sizes the original countdown already has a single track.
+   Once the page fits two, use both and let them return to their original caps. */
+@media screen and (min-width: 1000px) {
+  .sector-page .time-market-panels {
+    max-width: none;
+    grid-template-columns: minmax(0, var(--card-width)) minmax(318px, 1fr);
+    grid-template-areas: "holidays sectors" "indices sectors";
+    /* Keep the first row at the countdowns' height even with a tall sector list. */
+    grid-template-rows: max-content 1fr;
+  }
+  .sector-page .new-year-section { grid-area: holidays; }
+  .sector-page .sector-watch { grid-area: sectors; }
+  .sector-page .market-section { grid-area: indices; }
+  .sector-page .countdown-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media screen and (min-width: 1000px) and (max-width: 1157px) {
+  .sector-page .market-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (min-width: 1158px) {
+  .sector-page .time-market-panels {
+    grid-template-columns: minmax(0, var(--pair-width)) minmax(332px, 1fr);
+  }
+  .sector-page .countdown-grid,
+  .sector-page .market-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sector-page .sector-watch {
+  container-type: inline-size;
+  color: #263750;
+}
+.sector-page .sector-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.sector-page .sector-heading h2 {
+  flex: 1;
+  margin: 0;
+  font: bold 18px/1.4 Georgia, "Noto Serif SC", serif;
+}
+.sector-page #sector-refresh {
+  align-self: center;
+  flex: none;
+  padding: 4px 9px;
+  border: 1px solid #cbd7e6;
+  border-radius: 5px;
+  background: #f6f9fe;
+  color: #365f99;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sector-page #sector-refresh:hover:enabled {
+  border-color: #809cc4;
+  background: #edf3fb;
+}
+.sector-page #sector-refresh:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.sector-page #sector-refresh:disabled {
+  color: #616c7c;
+  cursor: wait;
+}
+.sector-page .sector-intro {
+  margin: 6px 0 14px;
+  color: #546276;
+  font-size: 13px;
+}
+.sector-page .sector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+@container (min-width: 318px) {
+  .sector-page .sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 575px) {
+  .sector-page .sector-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sector-page .sector-card {
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid #ccd8e6;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f7faff, #fff);
+  overflow-wrap: anywhere;
+}
+.sector-page .sector-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 6px;
+}
+.sector-page .sector-title h3 {
+  margin: 0;
+  color: #283e59;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.sector-page [data-sector-change] {
+  color: #566478;
+  font-size: 16px;
+  line-height: 1.35;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sector-page [data-direction="up"] [data-sector-change] { color: #ac2532; }
+.sector-page [data-direction="down"] [data-sector-change] { color: #146e49; }
+.sector-page .sector-benchmark {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: #9eb1ca;
+}
+.sector-page .sector-benchmark:hover { text-decoration-color: currentColor; }
+.sector-page .sector-card [data-sector-asof] {
+  margin: 4px 0 0;
+  color: #606e80;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.sector-page .sector-card[data-stale="true"] [data-sector-asof] {
+  color: #845323;
+}
+.sector-page #sector-status,
+.sector-page .sector-note {
+  margin: 8px 0 0;
+  color: #546276;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sector-page .sector-details {
+  margin-top: 12px;
+  border-top: 1px solid #dce4ed;
+  color: #546276;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.sector-page .sector-details summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 0;
+  color: #365f99;
+  cursor: pointer;
+}
+.sector-page .sector-details summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.sector-page .sector-details p { margin: 3px 0 6px; }
+.sector-page .sector-details ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 3px 12px;
+  padding-left: 18px;
+  margin: 0;
+}
+.sector-page .sector-details li { margin: 0; }
+@media print {
+  .sector-page .layout { max-width: none; }
+  .sector-page #sector-refresh { display: none; }
+  .sector-page .sector-card { break-inside: avoid; }
+}

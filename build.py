@@ -12,14 +12,16 @@ def page(file,title,body):
     holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-days">' if file=='time-markets.html' else ''
     market_js='<script defer src="assets/market-widget.js?v=20261203-expanded"></script>' if file=='time-markets.html' else ''
     calendar_js='<script defer src="assets/holiday-clock.js?v=20261203-days"></script>' if file=='time-markets.html' else ''
+    sector_assets='<link rel="stylesheet" href="assets/sector-watch.css?v=1"><script defer src="assets/sector-watch.js?v=1"></script>' if file=='time-markets.html' else ''
+    body_class=' class="sector-page"' if file=='time-markets.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{e(t)}</a>' for f,t in NAV)
     # Preserve links to the original homepage widgets, including shared bookmarks.
     legacy_links = ("<script>if (['#new-year-countdowns','#new-year-heading','#market-heading',"
                     "'#market-group-cn','#market-group-us','#market-group-kr'].includes(location.hash)) "
                     "location.replace('time-markets.html'+location.hash);</script>") if file=='index.html' else ''
     out=f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jun Jin (金君), School of Mathematical Sciences, Yangzhou University. Statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis."><meta name="theme-color" content="#527bbd"><title>{e(title)} | Jun Jin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261203-time-markets">{legacy_links}{holiday_css}{calendar_js}{market_js}<script defer src="assets/site-enhancements.js?v=20261203-festivals"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(D['updated'])}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jun Jin (金君), School of Mathematical Sciences, Yangzhou University. Statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis."><meta name="theme-color" content="#527bbd"><title>{e(title)} | Jun Jin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261203-time-markets">{legacy_links}{holiday_css}{sector_assets}{calendar_js}{market_js}<script defer src="assets/site-enhancements.js?v=20261203-festivals"></script></head>
+<body{body_class}><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(D['updated'])}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
 '''
     (ROOT/file).write_text(out,encoding='utf-8')
 def pubs(items, prefix=''):
@@ -62,6 +64,17 @@ for kind,name,english,fixed,message,greeting in sorted(festivals,key=lambda fest
     countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" data-greeting="{e(greeting)}" aria-label="{title}"><span class="holiday-kicker"><span data-year>{dt.year}</span> · {e(english)}</span><h3>{title}</h3><time class="holiday-date" datetime="{dt}">{dt:%Y.%m.%d}</time><p class="countdown-days" data-days-display role="timer" lang="zh-CN">— 天</p><p data-message>{e(message)}</p></article>'
 countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看距离各节日还有多少天。</p></noscript></section>'
 countdowns+='<script type="application/json" id="festival-calendar">'+json.dumps(calendar,separators=(',',':'))+'</script>'
+# Indicators use named exchange-traded products; quote links and fund documents remain accessible without JS.
+sector_funds=json.loads((ROOT/'sector-funds.json').read_text(encoding='utf-8'))
+sectors='<section id="sector-watch" class="sector-watch" aria-labelledby="sector-heading" lang="zh-CN"><div class="sector-heading"><h2 id="sector-heading"><span lang="en">Sector Watch</span> · 产业晴雨表</h2><button id="sector-refresh" type="button" aria-label="刷新产业行情">刷新</button></div><p class="sector-intro">观察沪深与美股上市基金的涨跌。百分比为基金市价相对前收盘的变化，点击基金名称可查看行情。</p><div class="sector-grid">'
+product_links=[]
+for fund in sector_funds:
+    symbol=fund['symbol']; code=symbol[2:]; venue={'sh':'沪市','sz':'深市','us':'美股'}[symbol[:2]]
+    zone='America/New_York' if symbol.startswith('us') else 'Asia/Shanghai'
+    short_name=f'{venue} · {fund["label"]} {code}'
+    sectors+=f'<article class="sector-card" data-sector="{e(fund["key"])}" data-sector-symbol="{e(symbol)}" data-sector-zone="{zone}" data-direction="unknown"><div class="sector-title"><h3>{e(fund["name"])}</h3><strong data-sector-change>—</strong></div><a class="sector-benchmark" href="https://gu.qq.com/{e(symbol)}" target="_blank" rel="noopener" title="{e(fund["instrument"])}">{e(short_name)}</a><p data-sector-asof>等待报价</p></article>'
+    product_links.append('<li>'+link(fund['source'],f'{code} · {fund["instrument"]}')+'</li>')
+sectors+='</div><p id="sector-status" role="status" aria-live="polite">正在读取产业行情…</p><p class="sector-note">行情来自腾讯财经，每 60 秒刷新，可能延迟；休市时保留最近报价。各卡标注交易地时间。</p><details class="sector-details"><summary>指标说明与基金资料</summary><p>每个主题选取一只交易所上市产品作参考，不是整个行业的统一指数，也不是微信小程序的原始数据。光通信基金涵盖 CPO 以外的光学技术；铜矿企业股价不同于铜价；原油与天然气使用期货基金，不是现货价。</p><ul>'+''.join(product_links)+'</ul></details><noscript><p class="sector-note">启用 JavaScript 可查看涨跌幅，也可直接点击基金名称。</p></noscript></section>'
 markets='''<section class="market-section" id="market-indices" aria-labelledby="market-heading"><div class="market-heading"><h2 id="market-heading">Markets · 股市指数</h2><button type="button" id="market-refresh" aria-label="刷新指数行情">刷新</button></div><p class="market-note">每30秒自动刷新 · 行情可能延迟</p><div class="market-list">'''
 market_groups=[
     ('cn','A股',[
@@ -123,7 +136,7 @@ teaching='<h2>Teaching and learning</h2><p>My teaching and academic interests ce
 if D['courses']: teaching+='<h2>Courses</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in D['courses'])+'</ul>'
 teaching+='<h2>Course information</h2><p>For formal course listings and current teaching arrangements, please see my '+link(D['official_homepage'],'official faculty profile')+'.</p><p>For academic questions, contact '+link('mailto:'+D['email'],D['email'])+'.</p>'
 page('teaching.html','Teaching',teaching)
-page('time-markets.html','Time & Markets · 时序与行情','<div class="time-markets">'+countdowns+markets+'</div>')
+page('time-markets.html','Time & Markets · 时序与行情','<div class="time-markets"><div class="time-market-panels">'+countdowns+sectors+markets+'</div></div>')
 print('Generated 6 static pages and 1 redirect.')
 
 

@@ -41,3 +41,8 @@ Below the countdowns, the Time & Markets page refreshes SSE Composite (`sh000001
 Each card retains the source timestamp and time zone. The retrieval time is labeled separately and does not substitute for a quote timestamp. Quote delays remain possible; closed markets show the latest available quote. Failed requests preserve an already loaded value with a warning, or display an unavailable state, never a made-up number. Index names link to their source pages.
 
 The nine indices are grouped into China, US and Korea. Nasdaq-100 is labeled as a technology-heavy representative, not a pure technology sector index. Tencent symbols are taken from the generated cards so that query and error-state counts stay aligned with the displayed list.
+
+
+## Sector Watch · 产业晴雨表
+
+On `time-markets.html#sector-watch`, 24 indicators pair an industry theme with a named Shanghai, Shenzhen, or US-listed exchange-traded product in `sector-funds.json`. Their price returns are for these instruments, not industry-wide averages, spot commodity returns, or a WeChat Mini Program feed. Each card links to Tencent’s quote page and the expandable list links to the fund or exchange documents. On a visible page one batched HTTPS request reads the provider’s quotes every 60 seconds; each quote carries its exchange-local time. Run `node --test tests/*.test.cjs` after changes to the widgets.
