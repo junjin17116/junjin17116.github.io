@@ -1,25 +1,40 @@
-/* Each track is twice a former half-column: 2 × (old grid width − 9px) / 2.
-   Auto-fit keeps two tracks where they fit and wraps whole cards on narrow screens. */
+/* Keep the wide tracks; auto-fit moves a whole card to the next row when needed. */
 .time-markets{width:100%;max-width:960px;--card-width:471px;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
 .new-year-section>h2{font-family:Georgia,"Noto Serif SC",serif;font-size:18px;line-height:1.4;margin:0 0 6px}
 .holiday-zone{color:#666;font-size:13px;margin-bottom:14px}
 .countdown-grid,.market-list{display:grid;grid-template-columns:repeat(auto-fit,min(var(--card-width),calc(100% - 9px)));gap:18px}
 .countdown-card{
-  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:270px;padding:8px 12px;
-  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:4px;text-align:center;
-  border:2px solid #e4b76b;border-radius:24px;background:#6d0b15;color:#fff6dd;box-shadow:0 10px 36px #65101912
+  position:relative;isolation:isolate;min-width:0;min-height:135px;padding:7px 12px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"title kicker" "digits digits" "date message";
+  align-content:center;align-items:center;gap:5px 8px;
+  --edge:#e4b76b;--accent:#ffe4af;
+  border:1px solid var(--edge);border-radius:12px;background:#52131b;color:#fff9ed;box-shadow:0 3px 10px #65101912
 }
-@media(min-width:1480px){.time-markets{max-width:748px;--card-width:365px}.countdown-card{min-height:206px}}
-.countdown-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#36000c49,#39000e33,#36000c49),url("new-year-fireworks.webp") center/cover no-repeat}
-.countdown-card.lunar::before{background-image:linear-gradient(90deg,#50000152,#50000140,#50000152),url("lunar-new-year-lanterns.webp")}
-.holiday-kicker{display:block;font-size:18px;line-height:22px;font-weight:650;letter-spacing:.035em;color:#ffe0a0}
-.countdown-card h3{color:#fff9e9;border:0;margin:0;font-size:32px;line-height:36px;text-shadow:0 2px 16px #40000070}
-.holiday-date{display:block;font-size:20px;line-height:24px;color:#ffedcc}
-.countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.countdown-unit{min-width:0;padding:2px 0;background:#43000b85;border:2px solid #f7d29365;border-radius:14px;backdrop-filter:blur(6px)}
-.countdown-unit [data-value]{display:block;font-family:ui-monospace,Consolas,monospace;font-size:30px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums;color:#ffe8b4}
-.countdown-unit small{display:block;font-size:20px;line-height:22px;color:#fff3d5}
-.countdown-card [data-message]{margin:0;color:#ffedc8;font-size:22px;line-height:26px}
+@media(min-width:1480px){.time-markets{max-width:748px;--card-width:365px}.countdown-card{min-height:103px}}
+.countdown-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,#390311c4,#39000e7a),url("new-year-fireworks.webp") center/cover no-repeat}
+.countdown-card.lunar::before{background-image:linear-gradient(90deg,#530804bd,#49040180),url("lunar-new-year-lanterns.webp")}
+.countdown-card.qingming{--edge:#82a99a;--accent:#dcf2d8}
+.countdown-card.qingming::before{background:radial-gradient(ellipse at 92% 140%,#507967 0 48%,transparent 49%),linear-gradient(120deg,#234d41,#3a6658)}
+.countdown-card.labor{--edge:#bc8765;--accent:#ffdfad}
+.countdown-card.labor::before{background:repeating-linear-gradient(125deg,transparent 0 20px,#f8bd7510 21px 23px),linear-gradient(105deg,#703827,#8b4730)}
+.countdown-card.dragon{--edge:#69aaa4;--accent:#d6f4de}
+.countdown-card.dragon::before{background:repeating-radial-gradient(ellipse at 100% 170%,transparent 0 21px,#8bcabe1a 22px 24px),linear-gradient(110deg,#104b4c,#216769)}
+.countdown-card.midautumn{--edge:#9e96bb;--accent:#fff0bb}
+.countdown-card.midautumn::before{background:radial-gradient(circle at 85% 3%,#ffda9144 0 21px,#ffe5a912 22px 29px,transparent 30px),linear-gradient(110deg,#302b53,#51436d)}
+.countdown-card.national{--edge:#c18570;--accent:#ffdda2}
+.countdown-card.national::before{background:linear-gradient(145deg,transparent 60%,#f6b26219 60% 66%,transparent 66%),linear-gradient(105deg,#792b30,#963936)}
+.holiday-kicker{grid-area:kicker;text-align:right;font-size:11px;line-height:1.2;font-weight:650;letter-spacing:.035em;color:var(--accent)}
+.countdown-card h3{grid-area:title;min-width:0;color:inherit;border:0;margin:0;font-size:20px;line-height:1.2}
+.holiday-date{grid-area:date;font-size:12px;line-height:1.25;color:#fff3dc}
+.countdown-digits{grid-area:digits;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.countdown-unit{min-width:0;min-height:31px;display:flex;align-items:baseline;justify-content:center;gap:3px;padding:2px;background:#150d1880;border:1px solid #fff0cf5e;border-radius:6px}
+.countdown-unit [data-value]{font-family:ui-monospace,Consolas,monospace;font-size:21px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.countdown-unit small{font-size:12px;line-height:1.2;color:#fff9e9}
+.countdown-card [data-message]{grid-area:message;margin:0;text-align:right;color:#fff3dc;font-size:12px;line-height:1.25}
+@media(max-width:375px){
+  .countdown-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "digits" "date" "message";gap:3px;padding-inline:8px;text-align:center}
+  .holiday-kicker,.countdown-card [data-message]{text-align:center}
+}
 .countdown-noscript{font-size:14px;color:#666;margin-top:10px}
 
 .market-section{margin-top:24px;min-width:0}
@@ -28,17 +43,25 @@
 .market-heading button{font:inherit;font-size:11px;color:#365f99;border:1px solid #ced9e9;background:#f6f9fe;border-radius:5px;padding:3px 9px;cursor:pointer}
 .market-heading button:disabled{opacity:.55;cursor:wait}
 .market-note{font-size:11px;line-height:1.6;margin:8px 0;color:#687486}
-.market-card{border:2px solid #dae1ec;border-radius:16px;padding:16px 20px;background:linear-gradient(135deg,#f8faff,#fff);min-width:0}
-.market-card-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:26px;font-weight:600}
-.market-card-header [data-market-state]{font-size:20px;font-weight:400;color:#687486;text-align:right}
-.market-label,.market-source{font-size:20px;line-height:1.5;color:#798496}
-.market-values{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0;font-variant-numeric:tabular-nums}
-.market-values strong{font-size:46px;line-height:1.25;color:#263750}
-.market-values [data-market-change]{font-size:26px;font-weight:600;overflow-wrap:anywhere}
+.market-card{
+  /* Match the old line breaks at 60% type size. Independent line heights and
+     side-by-side quotes cut the vertical footprint in half without hiding text. */
+  --detail-width:calc(60% - 13.2px);
+  display:grid;grid-template-columns:var(--detail-width) minmax(0,1fr);align-content:center;
+  border:1px solid #cdd8e6;border-radius:8px;padding:8px 10px;background:linear-gradient(135deg,#f8faff,#fff);min-width:0;overflow-wrap:anywhere
+}
+.market-card-header{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px calc(100% - var(--detail-width) + 5.5px);font-size:15.6px;line-height:18.2px;font-weight:600}
+.market-card-header [data-market-state]{font-size:12px;line-height:14px;font-weight:400;color:#586779;text-align:right;margin-inline-start:auto}
+.market-label,.market-source,.market-asof{font-size:12px;line-height:15px;color:#596a7f}
+.market-label{grid-column:1}
+.market-values{grid-column:1/-1;display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;justify-content:space-between;gap:2px 6px;min-height:49px;margin:5px 0;font-variant-numeric:tabular-nums}
+.market-values strong{min-width:0;font-size:27px;line-height:1.2;color:#263750}
+.market-values [data-market-change]{min-width:0;font-size:15px;font-weight:600}
 .market-card[data-direction="up"] .market-values [data-market-change]{color:#b52b36}
 .market-card[data-direction="down"] .market-values [data-market-change]{color:#16734d}
-.market-card[data-direction="flat"] .market-values [data-market-change]{color:#687486}
-.market-asof{font-size:20px;line-height:1.5;color:#687486;margin:0}
-.market-card[data-stale="true"] .market-card-header [data-market-state]{color:#9d6631}
-
+.market-card[data-direction="flat"] .market-values [data-market-change]{color:#586779}
+.market-asof,.market-source{border-top:1px solid #dce4ed;padding-top:14px}
+.market-asof{grid-column:1;margin:0}
+.market-source{grid-column:2;text-align:right}
+.market-card[data-stale="true"] .market-card-header [data-market-state]{color:#8e5725}
 .market-group-title{grid-column:1/-1;font-size:12px;line-height:1.5;color:#527bbd;margin:8px 0 0;padding:0 0 4px;border-bottom:1px solid #dae1ec}

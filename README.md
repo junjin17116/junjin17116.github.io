@@ -24,13 +24,13 @@ The layout follows the academic site structure of https://xingcaigithub.github.i
 Book reviews appear in the Papers year list. The former `book_reviews.html` URL redirects to the book review in Papers.
 
 
-## New Year countdowns and views
+## Holiday countdowns and views
 
-The Time & Markets page has two festive image cards with live days/hours/minutes/seconds. All deadlines use Asia/Shanghai (UTC+8). Gregorian New Year advances annually; Lunar New Year prioritizes the Hong Kong Observatory dates for 2025–2034 and uses the browser's Chinese calendar for later years. On each holiday, greetings display for that Beijing calendar day.
+The Time & Markets page shows seven holidays in order of their next occurrence: New Year’s Day, Spring Festival, Qingming, Labour Day, Dragon Boat Festival, Mid-Autumn Festival and National Day. Timers reach zero at midnight in Beijing, display the holiday greeting that day, and roll over the following midnight. They count down to the festival date, not the first day of a holiday break.
+
+Spring Festival, Dragon Boat and Mid-Autumn follow the first day of lunar month 1, day 5 of lunar month 5, and day 15 of lunar month 8 (excluding leap months). These dates and Qingming come from the [Hong Kong Observatory Gregorian–Lunar Calendar Conversion Tables](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm), stored offline for 2026–2100 in `assets/festival-dates.json`. The build and browser use the same data. For years outside the table, the browser attempts lunar conversion if supported; unavailable dates are shown explicitly. To check the calendar and midnight rollovers, run `node --test tests/holiday-clock.test.cjs`.
 
 The footer uses Busuanzi's shared site page-view count (not unique visitors and not localStorage). It counts page loads across the site; a repeated visit can add another view. Network failure or blocking displays an unavailable message rather than a made-up number. Service: https://busuanzi.ibruce.info/
-
-Calendar reference: https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2027e.pdf
 
 Illustrations: assets/new-year-fireworks.webp and assets/lunar-new-year-lanterns.webp. Generated with the built-in image generation tool; live numbers are HTML, not baked into the images. See assets/IMAGE-CREDITS.md for prompts.
 

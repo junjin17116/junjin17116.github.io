@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the static pages: python3 build.py. No dependencies."""
 from pathlib import Path
+from datetime import date
 import json, html
 ROOT=Path(__file__).resolve().parent
 D=json.loads((ROOT/'site-data.json').read_text(encoding='utf-8'))
@@ -8,15 +9,16 @@ def e(s): return html.escape(str(s),quote=True)
 def link(url,label): return f'<a href="{e(url)}">{e(label)}</a>'
 NAV=[('index.html','Home'),('paper.html','Papers'),('grants.html','Grants'),('group.html','Group'),('teaching.html','Teaching'),('time-markets.html','Time & Markets')]
 def page(file,title,body):
-    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-double-cards">' if file=='time-markets.html' else ''
+    holiday_css='<link rel="stylesheet" href="assets/celebrations.css?v=20261203-festivals">' if file=='time-markets.html' else ''
     market_js='<script defer src="assets/market-widget.js?v=20261203-expanded"></script>' if file=='time-markets.html' else ''
+    calendar_js='<script defer src="assets/holiday-clock.js?v=20261203-festivals"></script>' if file=='time-markets.html' else ''
     nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if file==f else '')+f'>{e(t)}</a>' for f,t in NAV)
     # Preserve links to the original homepage widgets, including shared bookmarks.
     legacy_links = ("<script>if (['#new-year-countdowns','#new-year-heading','#market-heading',"
                     "'#market-group-cn','#market-group-us','#market-group-kr'].includes(location.hash)) "
                     "location.replace('time-markets.html'+location.hash);</script>") if file=='index.html' else ''
     out=f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jun Jin (金君), School of Mathematical Sciences, Yangzhou University. Statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis."><meta name="theme-color" content="#527bbd"><title>{e(title)} | Jun Jin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261203-time-markets">{legacy_links}{holiday_css}{market_js}<script defer src="assets/site-enhancements.js?v=20261203-time-markets"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jun Jin (金君), School of Mathematical Sciences, Yangzhou University. Statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis."><meta name="theme-color" content="#527bbd"><title>{e(title)} | Jun Jin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261203-time-markets">{legacy_links}{holiday_css}{calendar_js}{market_js}<script defer src="assets/site-enhancements.js?v=20261203-festivals"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(D['updated'])}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
 '''
     (ROOT/file).write_text(out,encoding='utf-8')
@@ -36,15 +38,31 @@ def review_entries(items, prefix=''):
     return '<ul class="publications">'+''.join(entries)+'</ul>' if entries else ''
 interest='<ul class="interest-list">'+''.join(f'<li>{e(x["en"])} <span lang="zh-CN">· {e(x["cn"])}</span></li>' for x in D['interests'])+'</ul>'
 home=f'''<section class="intro" aria-label="Profile"><img class="portrait" src="{e(D['portrait'])}" alt="Portrait of Jun Jin" width="350" height="421"><div><p>My name is Jun Jin (金君). I am a lecturer and master's supervisor at the School of Mathematical Sciences, Yangzhou University.</p><p lang="zh-CN">扬州大学数学科学学院 · 讲师 · 硕士生导师</p><p>E-mail: {link('mailto:'+D['email'],D['email'])}<br>{link(D['official_homepage'],'Yangzhou University faculty profile')}<br>{link(D['github'],'GitHub')}</p><p>Office: {e(D['office'])}</p><h2>Research interests</h2><p>My research interests include:</p>{interest}<div class="invite"><p>I welcome inquiries about graduate study and research collaboration in statistics and machine learning. I do not accept international students.</p><p lang="zh-CN">欢迎对统计学与机器学习感兴趣的同学交流，也欢迎开展科研合作。不接受国际学生。</p></div></div></section>'''
-# Countdown numbers are live text over two original festive illustrations.
-countdowns='<section class="new-year-section" id="new-year-countdowns" aria-labelledby="new-year-heading"><h2 id="new-year-heading">New Year countdowns · 新年倒计时</h2><p class="holiday-zone">北京时间 · Asia/Shanghai (UTC+8)</p><div class="countdown-grid">'
-for kind,title,english,date,message in [
-    ('solar','元旦倒计时',"NEW YEAR’S DAY",'2027-01-01','弦歌不辍，学海长春'),
-    ('lunar','春节倒计时','LUNAR NEW YEAR','2027-02-06','岁序呈祥，诸事顺遂')
-]:
-    units=''.join(f'<div class="countdown-unit"><span data-value>--</span><small>{label}</small></div>' for label in ['天','时','分','秒'])
-    countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" aria-label="{title}"><span class="holiday-kicker"><span data-year>2027</span> · {english}</span><h3>{title}</h3><time class="holiday-date" datetime="{date}T00:00:00+08:00">{date.replace("-",".")} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离新年剩余的天、小时、分钟、秒">{units}</div><p data-message>{message}</p></article>'
+# Use the same calendar for the static date labels and the live counters.
+calendar=json.loads((ROOT/'assets/festival-dates.json').read_text(encoding='utf-8'))
+snapshot=date.fromisoformat(D['updated'])
+festivals=[
+    ('solar','元旦','NEW YEAR’S DAY','01-01','弦歌不辍，学海长春','元旦快乐，万事顺意！'),
+    ('lunar','春节','LUNAR NEW YEAR',None,'岁序呈祥，诸事顺遂','新春快乐，阖家幸福！'),
+    ('qingming','清明节','QINGMING',None,'细雨润青山，春风寄遥思','清明寄思，慎终追远'),
+    ('labor','劳动节','LABOUR DAY','05-01','耕耘有时，收获有期','劳动节快乐！'),
+    ('dragon','端午节','DRAGON BOAT FESTIVAL',None,'艾叶浮香，兰舟竞渡','粽叶飘香，端午安康！'),
+    ('midautumn','中秋节','MID-AUTUMN FESTIVAL',None,'海上生明月，天涯共此时','月圆人团圆，中秋快乐！'),
+    ('national','国庆节','NATIONAL DAY','10-01','山河锦绣，国泰民安','国庆快乐，山河长安！')
+]
+def snapshot_date(kind, fixed):
+    for year in [snapshot.year, snapshot.year+1]:
+        month_day=fixed or calendar[str(year)][kind]
+        dt=date.fromisoformat(f'{year}-{month_day}')
+        if dt>=snapshot: return dt
+    raise ValueError(f'Missing festival date for {kind}')
+countdowns='<section class="new-year-section" id="new-year-countdowns" aria-labelledby="new-year-heading"><h2 id="new-year-heading">Holiday countdowns · 重要节日倒计时</h2><p class="holiday-zone">按节日先后排列 · 倒计时至节日当天北京时间零点</p><div class="countdown-grid">'
+units=''.join(f'<div class="countdown-unit"><span data-value>--</span><small>{label}</small></div>' for label in ['天','时','分','秒'])
+for kind,name,english,fixed,message,greeting in sorted(festivals,key=lambda festival:snapshot_date(festival[0],festival[3])):
+    dt=snapshot_date(kind,fixed); title=name+'倒计时'
+    countdowns+=f'<article class="countdown-card {kind}" data-countdown="{kind}" data-greeting="{e(greeting)}" aria-label="{title}"><span class="holiday-kicker"><span data-year>{dt.year}</span> · {e(english)}</span><h3>{title}</h3><time class="holiday-date" datetime="{dt}T00:00:00+08:00">{dt:%Y.%m.%d} · 00:00 北京时间</time><div class="countdown-digits" role="timer" aria-live="off" aria-label="距离{name}剩余的天、时、分、秒">{units}</div><p data-message>{e(message)}</p></article>'
 countdowns+='</div><noscript><p class="countdown-noscript">启用 JavaScript 后可查看每秒更新的倒计时。</p></noscript></section>'
+countdowns+='<script type="application/json" id="festival-calendar">'+json.dumps(calendar,separators=(',',':'))+'</script>'
 markets='''<section class="market-section" id="market-indices" aria-labelledby="market-heading"><div class="market-heading"><h2 id="market-heading">Markets · 股市指数</h2><button type="button" id="market-refresh" aria-label="刷新指数行情">刷新</button></div><p class="market-note">每30秒自动刷新 · 行情可能延迟</p><div class="market-list">'''
 market_groups=[
     ('cn','A股',[
