@@ -19,15 +19,18 @@ def page(file,title,body):
     legacy_links = ("<script>if (['#new-year-countdowns','#new-year-heading','#market-heading',"
                     "'#market-group-cn','#market-group-us','#market-group-kr'].includes(location.hash)) "
                     "location.replace('time-markets.html'+location.hash);</script>") if file=='index.html' else ''
+    updated=D.get('page_updated',{}).get(file,D['updated'])
     out=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jun Jin (金君), School of Mathematical Sciences, Yangzhou University. Statistical machine learning, federated learning, distributed statistical inference, generative modelling, and image and spatiotemporal data analysis."><meta name="theme-color" content="#527bbd"><title>{e(title)} | Jun Jin</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261203-time-markets">{legacy_links}{holiday_css}{sector_assets}{calendar_js}{market_js}<script defer src="assets/site-enhancements.js?v=20261203-festivals"></script></head>
-<body{body_class}><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(D['updated'])}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
+<body{body_class}><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(updated)}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
 '''
     (ROOT/file).write_text(out,encoding='utf-8')
 def pubs(items, prefix=''):
     entries=[]
     for p in items:
         meta=f'{p["venue"]}, {p["year"]}' + (f', {p["volume"]}' if p['volume'] else '') + '.'
+        if p.get('status'):
+            meta+=f' {p["status"]}.'
         links=link('https://doi.org/'+p['doi'],'DOI: '+p['doi']) if p['doi'] else ''
         link_html=f'<div class="publication-links">{links}</div>' if links else ''
         entries.append(f'<li id="{e(prefix+p["id"])}"><div class="publication-title">{e(p["title"])}</div><div class="authors">{e(p["authors"]).replace("Jun Jin", "<strong>Jun Jin</strong>").replace("金君", "<strong>金君</strong>")}</div><div class="publication-meta">{e(meta)}</div>{link_html}</li>')

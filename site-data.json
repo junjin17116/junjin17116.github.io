@@ -59,6 +59,30 @@
   ],
   "publications": [
     {
+      "id": "hao2026risk-controlled-sorting",
+      "year": 2026,
+      "title": "A Risk-Controlled Interactive Probabilistic Approach to Multi-Criteria Sorting.",
+      "authors": "Chenyan Hao, Shengli Li, Jun Jin, Cuiping Wei*",
+      "venue": "International Journal of Machine Learning and Cybernetics",
+      "status": "Accepted",
+      "volume": "",
+      "doi": "",
+      "topics": [],
+      "url": ""
+    },
+    {
+      "id": "hao2026adaptive-structural-learning",
+      "year": 2026,
+      "title": "Adaptive Structural Learning of Marginal Value Functions for Preference Disaggregation in Multi-Criteria Sorting.",
+      "authors": "Chenyan Hao, Jun Jin, Cuiping Wei*",
+      "venue": "Information Sciences",
+      "status": "Accepted 18 December 2026",
+      "volume": "",
+      "doi": "",
+      "topics": [],
+      "url": ""
+    },
+    {
       "id": "jin2026multivariate",
       "year": 2026,
       "title": "Communication-Efficient Distributed Inference and Diagnostics for Multivariate Linear Models.",
@@ -389,7 +413,7 @@
       "authors": "Jun Jin",
       "venue": "International Statistical Review",
       "doi": "10.1111/insr.70077",
-      "status": "Accepted",
+      "status": "Published online 5 November 2026",
       "reviewed_book": {
         "title": "Federated Learning: Foundations and Applications",
         "editors": "Rajkumar Buyya, Anwesha Mukherjee, and Sajal K. Das",
@@ -415,5 +439,8 @@
       "start": "2026-11",
       "start_label": "November 2026"
     }
-  ]
+  ],
+  "page_updated": {
+    "paper.html": "2026-12-19"
+  }
 }
