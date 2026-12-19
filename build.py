@@ -140,7 +140,7 @@ for year in sorted({p['year'] for p in D['publications'] if not 2017 <= p['year'
     papers+=f'<h2>{year}</h2>'+pubs([p for p in D['publications'] if p['year']==year])+review_entries([r for r in D.get('book_reviews',[]) if r['year']==year])
 early=sorted([p for p in D['publications'] if 2017 <= p['year'] <= 2020],key=lambda p:p['year'],reverse=True)
 if early:
-    papers+='<h2>2017–2020</h2>'+pubs(early)
+    papers+='<h2 lang="zh-CN">硕士阶段</h2>'+pubs(early)
 page('paper.html','Selected publications',papers)
 review_items=D.get('book_reviews',[])
 review_destination='paper.html'+('#'+review_items[0]['id'] if review_items else '')
