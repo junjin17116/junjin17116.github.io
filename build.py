@@ -51,8 +51,6 @@ def pubs(items, prefix=''):
         meta=f'{p["venue"]}, {p["year"]}' + (f', {p["volume"]}' if p['volume'] else '') + '.'
         if p.get('status'):
             meta+=f' {p["status"]}.'
-        if p['venue'] in zones:
-            meta+=f' · CAS Zone {zones[p["venue"]]}'
         links=link('https://doi.org/'+p['doi'],'DOI: '+p['doi']) if p['doi'] else ''
         link_html=f'<div class="publication-links">{links}</div>' if links else ''
         entries.append(f'<li id="{e(prefix+p["id"])}"><div class="publication-title">{e(p["title"])}</div><div class="authors">{author_line(p["authors"])}</div><div class="publication-meta">{e(meta)}</div>{link_html}</li>')
@@ -137,9 +135,7 @@ if D.get('editorial_service'):
 home+='<h3 id="peer-review">Peer review</h3><p>Reviewer for '+', '.join(e(x) for x in D['service'])+', among other journals.</p>'
 if D['news']: home+='<h2>News</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in D['news'])+'</ul>'
 page('index.html',D['name']+' ['+D['name_cn']+']',home)
-papers=(f'<p class="quiet">Within each year, research articles are listed by CAS journal zone '
-        f'({e(cas["edition"])}, {e(cas["classification"])}), from 1 to 4. Articles without a verified zone and book reviews follow.</p>'
-        '<p class="quiet">* Jun Jin as corresponding author · # Student author</p>')
+papers='<p class="quiet">* Jun Jin as corresponding author · # Student author</p>'
 for year in sorted({p['year'] for p in D['publications'] if not 2017 <= p['year'] <= 2020} | {r['year'] for r in D.get('book_reviews',[])},reverse=True):
     papers+=f'<h2>{year}</h2>'+pubs([p for p in D['publications'] if p['year']==year])+review_entries([r for r in D.get('book_reviews',[]) if r['year']==year])
 early=sorted([p for p in D['publications'] if 2017 <= p['year'] <= 2020],key=lambda p:p['year'],reverse=True)
