@@ -62,7 +62,7 @@
       "id": "hao2026risk-controlled-sorting",
       "year": 2026,
       "title": "A Risk-Controlled Interactive Probabilistic Approach to Multi-Criteria Sorting.",
-      "authors": "Chenyan Hao, Shengli Li, Jun Jin, Cuiping Wei*",
+      "authors": "Chenyan Hao#, Shengli Li, Jun Jin, Cuiping Wei*",
       "venue": "International Journal of Machine Learning and Cybernetics",
       "status": "Accepted",
       "volume": "",
@@ -74,7 +74,7 @@
       "id": "hao2026adaptive-structural-learning",
       "year": 2026,
       "title": "Adaptive Structural Learning of Marginal Value Functions for Preference Disaggregation in Multi-Criteria Sorting.",
-      "authors": "Chenyan Hao, Jun Jin, Cuiping Wei*",
+      "authors": "Chenyan Hao#, Jun Jin, Cuiping Wei*",
       "venue": "Information Sciences",
       "status": "Accepted 18 December 2026",
       "volume": "",
@@ -442,5 +442,71 @@
   ],
   "page_updated": {
     "paper.html": "2026-12-19"
+  },
+  "cas_partitions": {
+    "edition": "March 2025",
+    "classification": "major category",
+    "journals": {
+      "Expert Systems with Applications": {
+        "zone": 1,
+        "source": "https://www.ais.cn/journal/database/2794"
+      },
+      "Knowledge-Based Systems": {
+        "zone": 1,
+        "source": "https://www.ais.cn/journal/database/5488"
+      },
+      "Information Sciences": {
+        "zone": 2,
+        "source": "https://www.ais.cn/journal/database/3562"
+      },
+      "Neurocomputing": {
+        "zone": 2,
+        "source": "https://www.ais.cn/journal/database/6133"
+      },
+      "Computational Statistics & Data Analysis": {
+        "zone": 3,
+        "source": "https://www.iikx.com/sci/mathematics/11621.html"
+      },
+      "Statistical Papers": {
+        "zone": 3,
+        "source": "https://www.ais.cn/journal/database/7626"
+      },
+      "International Journal of Machine Learning and Cybernetics": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/9676"
+      },
+      "Journal of Statistical Computation and Simulation": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/5170"
+      },
+      "Journal of Applied Statistics": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/4157"
+      },
+      "Statistics": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/7628"
+      },
+      "Journal of Systems Science & Complexity": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/5209"
+      },
+      "Processes": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/10053"
+      },
+      "Computational Statistics": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/1970"
+      },
+      "Metrika": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/5847"
+      },
+      "Communications in Statistics - Theory and Methods": {
+        "zone": 4,
+        "source": "https://www.ais.cn/journal/database/1913"
+      }
+    }
   }
 }

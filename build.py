@@ -2,7 +2,7 @@
 """Regenerate the static pages: python3 build.py. No dependencies."""
 from pathlib import Path
 from datetime import date
-import json, html
+import json, html, re
 ROOT=Path(__file__).resolve().parent
 D=json.loads((ROOT/'site-data.json').read_text(encoding='utf-8'))
 def e(s): return html.escape(str(s),quote=True)
@@ -25,21 +25,43 @@ def page(file,title,body):
 <body{body_class}><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="menu"><div class="menu-name">{e(D['name'])}</div><nav aria-label="Main navigation">{nav}</nav><div class="menu-note">金君<br>Yangzhou University</div></aside><main class="content" id="main"><div class="toptitle"><h1>{e(title)}</h1></div>{body}<footer class="footer">Page updated {e(updated)}. &nbsp; {link(D['official_homepage'],'Official faculty profile')} · {link(D['github'],'GitHub')}<div class="visitor-count" aria-live="polite"><span id="busuanzi_container_site_pv" style="display:none">Website views · 网站浏览量：<strong id="busuanzi_value_site_pv"></strong></span><span id="visitor-count-fallback">Website views · 网站浏览量：正在加载</span></div></footer></main></div></body></html>
 '''
     (ROOT/file).write_text(out,encoding='utf-8')
+def author_line(authors):
+    parts=re.split(r'(，|,\s*)', authors)
+    for i in range(0,len(parts),2):
+        entry=parts[i]
+        name=entry.rstrip('#*')
+        marks=entry[len(name):]
+        is_self=name in (D['name'],D['name_cn'])
+        parts[i]=f'<strong>{e(name)}</strong>' if is_self else e(name)
+        if '#' in marks:
+            parts[i]+='<sup title="Student author">#</sup>'
+        if is_self and '*' in marks:
+            parts[i]+='<sup title="Corresponding author">*</sup>'
+    return ''.join(parts)
+
+# The edition is fixed across years. Stable sorting preserves the listed order within a zone.
+cas=D['cas_partitions']
+zones={journal:record['zone'] for journal,record in cas['journals'].items()}
+if not all(type(z) is int and 1 <= z <= 4 for z in zones.values()):
+    raise ValueError('CAS major-category zones must be integers from 1 to 4')
+
 def pubs(items, prefix=''):
     entries=[]
-    for p in items:
+    for p in sorted(items,key=lambda p: (-p['year'], zones.get(p['venue'],5))):
         meta=f'{p["venue"]}, {p["year"]}' + (f', {p["volume"]}' if p['volume'] else '') + '.'
         if p.get('status'):
             meta+=f' {p["status"]}.'
+        if p['venue'] in zones:
+            meta+=f' · CAS Zone {zones[p["venue"]]}'
         links=link('https://doi.org/'+p['doi'],'DOI: '+p['doi']) if p['doi'] else ''
         link_html=f'<div class="publication-links">{links}</div>' if links else ''
-        entries.append(f'<li id="{e(prefix+p["id"])}"><div class="publication-title">{e(p["title"])}</div><div class="authors">{e(p["authors"]).replace("Jun Jin", "<strong>Jun Jin</strong>").replace("金君", "<strong>金君</strong>")}</div><div class="publication-meta">{e(meta)}</div>{link_html}</li>')
+        entries.append(f'<li id="{e(prefix+p["id"])}"><div class="publication-title">{e(p["title"])}</div><div class="authors">{author_line(p["authors"])}</div><div class="publication-meta">{e(meta)}</div>{link_html}</li>')
     return '<ul class="publications">'+''.join(entries)+'</ul>'
 def review_entries(items, prefix=''):
     entries=[]
     for r in items:
         book=r['reviewed_book']
-        entries.append(f'''<li id="{e(prefix+r['id'])}"><div class="publication-title">Book review: {e(r['title'])}.</div><div class="authors"><strong>{e(r['authors'])}</strong></div><div class="publication-meta">{e(r['venue'])}, {r['year']}. {e(r['status'])}.</div><div class="publication-links">{link('https://doi.org/'+r['doi'],'DOI: '+r['doi'])}</div><p class="quiet">Reviewed book: <cite>{e(book['title'])}</cite>, edited by {e(book['editors'])}. {e(book['publisher'])}, {book['year']}. {book['pages']} pages. ISBN: {e(book['isbn'])}.</p></li>''')
+        entries.append(f'''<li id="{e(prefix+r['id'])}"><div class="publication-title">Book review: {e(r['title'])}.</div><div class="authors">{author_line(r['authors'])}</div><div class="publication-meta">{e(r['venue'])}, {r['year']}. {e(r['status'])}.</div><div class="publication-links">{link('https://doi.org/'+r['doi'],'DOI: '+r['doi'])}</div><p class="quiet">Reviewed book: <cite>{e(book['title'])}</cite>, edited by {e(book['editors'])}. {e(book['publisher'])}, {book['year']}. {book['pages']} pages. ISBN: {e(book['isbn'])}.</p></li>''')
     return '<ul class="publications">'+''.join(entries)+'</ul>' if entries else ''
 interest='<ul class="interest-list">'+''.join(f'<li>{e(x["en"])} <span lang="zh-CN">· {e(x["cn"])}</span></li>' for x in D['interests'])+'</ul>'
 home=f'''<section class="intro" aria-label="Profile"><img class="portrait" src="{e(D['portrait'])}" alt="Portrait of Jun Jin" width="350" height="421"><div><p>My name is Jun Jin (金君). I am a lecturer and master's supervisor at the School of Mathematical Sciences, Yangzhou University.</p><p lang="zh-CN">扬州大学数学科学学院 · 讲师 · 硕士生导师</p><p>E-mail: {link('mailto:'+D['email'],D['email'])}<br>{link(D['official_homepage'],'Yangzhou University faculty profile')}<br>{link(D['github'],'GitHub')}</p><p>Office: {e(D['office'])}</p><h2>Research interests</h2><p>My research interests include:</p>{interest}<div class="invite"><p>I welcome inquiries about graduate study and research collaboration in statistics and machine learning. I do not accept international students.</p><p lang="zh-CN">欢迎对统计学与机器学习感兴趣的同学交流，也欢迎开展科研合作。不接受国际学生。</p></div></div></section>'''
@@ -115,7 +137,9 @@ if D.get('editorial_service'):
 home+='<h3>Peer review</h3><p>Reviewer for '+', '.join(e(x) for x in D['service'])+', among other journals.</p>'
 if D['news']: home+='<h2>News</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in D['news'])+'</ul>'
 page('index.html',D['name']+' ['+D['name_cn']+']',home)
-papers='<p class="quiet">* Corresponding author · # Student author</p>'
+papers=(f'<p class="quiet">Within each year, research articles are listed by CAS journal zone '
+        f'({e(cas["edition"])}, {e(cas["classification"])}), from 1 to 4. Articles without a verified zone and book reviews follow.</p>'
+        '<p class="quiet">* Jun Jin as corresponding author · # Student author</p>')
 for year in sorted({p['year'] for p in D['publications'] if not 2017 <= p['year'] <= 2020} | {r['year'] for r in D.get('book_reviews',[])},reverse=True):
     papers+=f'<h2>{year}</h2>'+pubs([p for p in D['publications'] if p['year']==year])+review_entries([r for r in D.get('book_reviews',[]) if r['year']==year])
 early=sorted([p for p in D['publications'] if 2017 <= p['year'] <= 2020],key=lambda p:p['year'],reverse=True)
