@@ -396,6 +396,10 @@
   "news": [],
   "office": "Room 503, Building 56, Slender West Lake Campus, Yangzhou University",
   "service": [
+    "Knowledge-Based Systems",
+    "Information Sciences",
+    "Neurocomputing",
+    "Expert Systems with Applications",
     "Computational Statistics & Data Analysis",
     "Statistics and Computing",
     "Statistical Papers",
@@ -441,7 +445,8 @@
     }
   ],
   "page_updated": {
-    "paper.html": "2026-12-19"
+    "paper.html": "2026-12-19",
+    "index.html": "2026-12-19"
   },
   "cas_partitions": {
     "edition": "March 2025",

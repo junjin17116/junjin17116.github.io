@@ -134,7 +134,7 @@ if D.get('editorial_service'):
         f'<li>{e(item["role"])}, {link(item["url"],item["journal"])} (since <time datetime="{e(item["start"])}">{e(item["start_label"])}</time>).</li>'
         for item in D['editorial_service']
     )+'</ul>'
-home+='<h3>Peer review</h3><p>Reviewer for '+', '.join(e(x) for x in D['service'])+', among other journals.</p>'
+home+='<h3 id="peer-review">Peer review</h3><p>Reviewer for '+', '.join(e(x) for x in D['service'])+', among other journals.</p>'
 if D['news']: home+='<h2>News</h2><ul>'+''.join(f'<li>{e(x)}</li>' for x in D['news'])+'</ul>'
 page('index.html',D['name']+' ['+D['name_cn']+']',home)
 papers=(f'<p class="quiet">Within each year, research articles are listed by CAS journal zone '
